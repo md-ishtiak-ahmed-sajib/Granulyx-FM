@@ -1,0 +1,34 @@
+# Dataset format
+
+Pair photographs with physical sieve ground truth for exactly the same photographed coarse specimen. The Android ZIP export contains `<capture-id>/original.jpg`, `report.json`, the rectified ROI and overlay. Keep physical sample identity stable across repeated captures. The app does not extrapolate visible particles to an entire bulk sample.
+
+## Versioned directory contract
+
+```text
+dataset-v1/
+  dataset.json
+  captures.csv
+  sieves.csv
+  captures/<capture-id>/original.jpg
+  captures/<capture-id>/report.json
+```
+
+`dataset.json`:
+
+```json
+{"version":"coarse-paired-v1","sieveAperturesUm":[19000,12500,9500,4750],"coverage":"VISIBLE_COARSE_ONLY"}
+```
+
+`captures.csv` has required columns `sample_id,capture_id,image_path,report_path`; optional group columns are `source,device,lighting,operator`. Paths resolve within the supplied dataset directory. Capture ID must equal report `id`; sample ID must equal report `sampleId`. The original image SHA-256 must match report `capture.sourceSha256`; older reports without a hash need recapture/re-export with a compatible version, never invented metadata.
+
+`sieves.csv` contains `sample_id,aperture_um,mass,unit`. Aperture is an integer micrometre value or literal `pan`; units are explicit `g` or `kg`. Every sample has exactly one row per configured aperture plus pan. Zero is an observed value; blank, omitted, duplicate, negative or non-finite mass is rejected. Top-bin mass includes overflow. The specimen must be dry, with documented collection and sieving procedures.
+
+## Audit and partitioning
+
+The importer verifies report schema, native resolution, physical print-scale confirmation, coverage, consistent sieve order and usable particle features. Pairs with particle exclusions are rejected by the first trainer because their mass coverage cannot yet be reconciled. Preserve the raw dataset and record source/device/lighting/operator, density and specimen preparation in research notes.
+
+The deterministic 70/15/15 split is by physical sample. Repeated images cannot cross partitions; duplicate original photographs are rejected. Repeated captures are weighted so each physical sample contributes equally. A dataset hash includes metadata, sieve records, capture records, reports and source photographs. `partitions.json` is frozen per output directory; changed data require a new versioned output.
+
+Only training data fit feature scaling and coefficients. Validation selects regularization. Test data are evaluated once for candidate reporting. Nonnegative coefficients/intercepts, ordered features, units, sieve apertures, versions, scope, partitions and measured metrics are exported. The candidate stays unreviewed until a researcher assesses sufficient independent evidence.
+
+See [workflow commands](../ml/README.md), [Gradation](features/gradation.md), [Validation](VALIDATION.md), [T11](../TASKS.md#t11) and [Memory](MEMORY.md). No paired laboratory dataset is currently present here. Synthetic fixtures test software contracts only.
