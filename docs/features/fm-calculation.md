@@ -42,3 +42,11 @@ The pure Kotlin calculator validates finite distributions, sieve/pan identity, m
 ## Quick-photo integration — T30
 
 Quick photo does not supply missing sieve fractions. Its initial coarse configuration disables FM, and coverage remains VISIBLE_COARSE_ONLY with unknown pan. The pure FM engine and fine calculation fixtures are unchanged. See [Quick photo](quick-photo.md).
+
+## Planned research milestones
+
+T33 will gate laboratory calculations on an approved profile, worksheet parity and mass balance. Existing complete-distribution unit tests do not authorize a lab result. [T32–T36 plan](../research/plan.md).
+
+## Research pilot build
+
+No pilot FM value is produced. A signed mass difference is displayed without an acceptance verdict. [Pilot instructions](../research/pilot-build.md).

@@ -104,7 +104,10 @@ class GuideInstrumentedTest {
     }
 
     @Test fun helpAndTourBackPreserveSettingsDraftAcrossRecreation() {
-        compose.runOnUiThread { real.go(Screen.SETTINGS) }
+        compose.onNodeWithTag("navSettings").performClick()
+        compose.waitUntil(10_000) {
+            compose.onAllNodesWithText("Density kg/m³").fetchSemanticsNodes().size == 1
+        }
         compose.onNodeWithText("Density kg/m³").performScrollTo().performTextReplacement("2711")
         val settingsBefore = runBlocking { app.settings.load() }
         click("settingsHelp"); click("helpTopic1")

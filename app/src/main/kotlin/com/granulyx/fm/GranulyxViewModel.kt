@@ -32,6 +32,7 @@ class GranulyxApplication : Application() {
     val guidePreferences by lazy { GuidePreferencesRepository(this) }
     val appearance by lazy { AppearancePreferencesRepository(this) }
     val pipeline by lazy { AnalysisPipeline() }
+    internal val pilotStore by lazy { PilotStore(File(filesDir, "pilot-v1.json")) }
     val research by lazy { ResearchStore(database) }
     val drafts by lazy { DurableDrafts(File(filesDir, "drafts")) }
     val backups by lazy { BackupService(database, File(filesDir, "analyses"), File(filesDir,"references"), File(filesDir,"restore-staging")) }

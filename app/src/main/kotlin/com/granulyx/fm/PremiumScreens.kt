@@ -255,6 +255,7 @@ import kotlinx.coroutines.flow.update
         item { SectionTitle("Saved specimens", "Reopen your work or compare two compatible reports.") }
         item { OutlinedTextField(query, { query = it }, label = { Text("Search sample ID") }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("historySearch")) }
         item { OutlinedButton({ vm.researchPage(Screen.LIBRARY,null) }) { Text("Projects and samples") }; FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { FilterChip(state.projectId == "",{ vm.mutable.update { it.copy(projectId = "") } },label = { Text("All projects") }); state.projects.forEach { p -> FilterChip(state.projectId == p.id,{ vm.mutable.update { it.copy(projectId = p.id) } },label = { Text(p.name) }) } } }
+        item { PilotEntry(state) }
         item { OutlinedButton(vm::compare, enabled = state.selected.size == 2, modifier = Modifier.fillMaxWidth()) { Text("Compare selected (${state.selected.size}/2)") } }
         if (rows.isEmpty()) item { PremiumPanel { Text(if (query.isBlank()) "Your first specimen starts here" else "No matching sample IDs", style = MaterialTheme.typography.titleLarge); Text("Capture and save an accepted specimen to create a record.") } }
         items(rows, key = { it.id }) { r -> ReportCard(r, { vm.open(r.id) }, r.id in state.selected, { vm.select(r.id) }) }

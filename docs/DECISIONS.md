@@ -113,3 +113,15 @@ Quick image budgets are 16 million decoded source pixels and 4 million rectified
 ## Reference-inspired yellow identity — 2026-10-10
 
 The user supplied a lemon-background/black-action/mint/lavender reference during implementation. This supersedes the earlier sunflower action fill. Keep primary actions black in light mode and lemon in dark mode; selected containers and chart inks have explicit separate roles. Treat this as presentation only: algorithms, physical dimensions, profiles, scientific assumptions, report/Room/backup formats and printable reference assets do not change. Preserve existing icon geometry and guide targets. Static tints replace blur and remain removable by Reduce transparency. [Design](DESIGN.md#yellow-refresh--t31).
+
+## Planned research milestones
+
+Plan three rearrangements per protocol for ten specimens from two sources if available. Check fit before splitting. Withhold incomplete composites and procedure-dependent lab FM. No change to existing calculation or schema contracts. [T32–T36 plan](research/plan.md).
+
+## Research pilot build
+
+Pilot v1 is a separate practice ledger with explicit export. No automatic attempts, no batch inference and no mass acceptance rule. Normalize measured worksheet percentages by recovered total for display only. Compare exact coarse configurations after excluding pan. Positive global shape and density factors cancel in normalized geometric shares. [Pilot instructions](research/pilot-build.md).
+
+## Pilot recovery
+
+Pilot correction v2 keeps the original attempt, replacement or reopening, position, specimen row count, timestamp and reason. V1 input remains readable. Divergent specimen histories stop the complete merge. Restoring an older file cannot silently reactivate an unlinked run. The original library schema and saved scientific reports are unchanged. [Contract](research/recovery.md).

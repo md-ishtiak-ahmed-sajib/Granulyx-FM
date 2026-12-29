@@ -2,7 +2,7 @@
 
 **Can a phone photograph estimate how a sample of crushed stone would separate across sieves?** Granulyx FM is an offline Android research app for investigating that question with coarse aggregate approximately 4.75–20 mm across.
 
-[Download Android APK](https://github.com/md-ishtiak-ahmed-sajib/Granulyx-FM/releases/download/v0.1.0/granulyx-fm-yellow-refresh-debug.apk) · [Release notes and checksum](https://github.com/md-ishtiak-ahmed-sajib/Granulyx-FM/releases/tag/v0.1.0) · [User guide](docs/user-guide.md) · [Measurement method](docs/ALGORITHM.md) · [Test evidence](docs/VALIDATION.md)
+[Download Android APK](https://github.com/md-ishtiak-ahmed-sajib/Granulyx-FM/releases/download/v0.1.1/granulyx-fm-pilot-recovery-debug.apk) · [Release notes and checksum](https://github.com/md-ishtiak-ahmed-sajib/Granulyx-FM/releases/tag/v0.1.1) · [MIT License](LICENSE) · [User guide](docs/user-guide.md) · [Measurement method](docs/ALGORITHM.md) · [Test evidence](docs/VALIDATION.md)
 
 <p>
   <img src="docs/screenshots/light-home.png" width="30%" alt="Home with new analysis and reference preparation guidance">
@@ -83,3 +83,19 @@ Build output: `app/build/outputs/apk/debug/app-debug.apk`. This is a debug-signe
 Read [Tasks](TASKS.md) for remaining dependencies and [AGENTS.md](AGENTS.md) for agent guidance. Specialized documents: [Algorithm](docs/ALGORITHM.md), [Validation](docs/VALIDATION.md), [Dataset](docs/DATASET.md), [Decisions](docs/DECISIONS.md). Twenty-three feature specifications with 92 acceptance IDs are linked from the [feature index](docs/PRD.md#feature-index), including [Help and tour](docs/features/help-and-tour.md).
 
 [UI verification](docs/ui-verification.md) · [Contextual guide checks](docs/screen-tour-verification.md) · [Offline interactive preview](design/yellow-preview.html) (download the HTML and open it locally).
+
+## Research roadmap
+
+The [12-week pilot plan](docs/research/plan.md) proposes ten independent specimens and two capture methods. The [blank field sheet](docs/research/field-sheet.md) and [engineering journal](docs/research/evidence-journal.md) support data collection. These are planned experiments. No new accuracy results are claimed.
+
+## Research pilot
+
+Open **History → Research pilot** to log attempts, preview worksheet masses and review coarse-fraction comparisons. [Restore a pilot or correct a link](docs/research/recovery.md) without deleting the original report. Store the library backup and private pilot JSON together.
+
+- [Worked synthetic example](docs/research/practice-report.md) explains how a rejected attempt, missing repeat and unknown image pan affect interpretation.
+- [Reproduction instructions](docs/research/pilot-build.md) and [verification record](docs/VALIDATION.md#pilot-recovery-verification) distinguish software checks from laboratory evidence.
+- [Release history](CHANGELOG.md) lists the tested APK and known limitations. GitHub release v0.1.1 preserves the tested binary, so Android still displays 0.1.0.
+
+## License
+
+Copyright © 2026 Md Ishtiak Ahmed Sajib. Granulyx FM software and its documentation are available under the [MIT License](LICENSE). Retain the copyright and permission notice in copies or substantial portions. Third-party components retain their respective licenses. Private research records are excluded from this release.

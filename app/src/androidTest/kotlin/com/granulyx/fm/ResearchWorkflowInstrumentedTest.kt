@@ -1,6 +1,8 @@
 package com.granulyx.fm
 
 import android.net.Uri
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.Column
 import android.graphics.pdf.PdfRenderer
 import android.os.ParcelFileDescriptor
 import androidx.compose.ui.test.*
@@ -86,6 +88,113 @@ class ResearchWorkflowInstrumentedTest {
         compose.waitUntil(15_000) { !vm.state.value.busy }
         assertTrue(vm.state.value.message, vm.state.value.saved)
     }
+    @Test fun isolatedPilotRecovery() {
+        Assume.assumeTrue(runBlocking { vm.app.drafts.current() == null })
+        val app = compose.activity.application as GranulyxApplication
+        val tag = java.util.UUID.randomUUID().toString()
+        val csv = File(app.cacheDir,"$tag.csv")
+        val output = File(app.cacheDir,"$tag.json")
+        val file = File(app.cacheDir,"$tag-pilot.json")
+        val store = PilotStore(file)
+        val pilot = compose.runOnIdle { PilotViewModel(app,store) }
+        fun ready() { compose.waitUntil(15000) { !pilot.state.value.busy } }
+        ready()
+        try {
+            val id = capture("synthetic-pilot")
+            save()
+            val sample = vm.state.value.samples.single { it.id == sampleIds.last() }
+            csv.writeText("sample_id,aperture_um,mass,unit\n" +
+                listOf("19000","12500","9500","4750","pan").mapIndexed { i,k ->
+                    "${sample.label},$k,${(i+1)*10},g"
+                }.joinToString("\n"))
+            compose.runOnUiThread { pilot.importCsv(Uri.fromFile(csv),sample,listOf(sample)) }
+            ready()
+            val kg = requireNotNull(pilot.state.value.imported).second
+            assertEquals(.05,kg.last(),1e-9)
+            assertFalse(file.exists())
+            val sheet = PilotSheet(tag,sample.id,1,"kg",.15,kg,"synthetic",
+                com.granulyx.fm.domain.PilotStudy.apertures,true)
+            compose.runOnUiThread { pilot.save(sheet) }
+            ready()
+            val a = PilotAttempt(tag+"-a",sample.id,2,CaptureProtocol.CONTROLLED_TRAY,1,"")
+            compose.runOnUiThread { pilot.record(a,id) }
+            ready()
+            assertEquals(pilot.state.value.notice,1,pilot.state.value.book!!.attempts.size)
+            compose.runOnUiThread { pilot.record(a.copy(id=tag+"-b",repeat=2),id) }
+            ready()
+            assertTrue(pilot.state.value.notice.contains("already linked"))
+            compose.runOnUiThread { pilot.export(Uri.fromFile(output)) }
+            ready()
+            val book = ReportJson.decodeFromString<PilotBook>(output.readText())
+            assertEquals(book,store.read())
+            assertEquals(id,book.attempts.single().reportId)
+            val stats = com.granulyx.fm.domain.PilotStudy.stats(book,sample.id,a.protocol)
+            val source = runBlocking { app.repository.get(id)!!.report!! }
+            assertTrue("Expected known fixture exclusions. Block: ${book.attempts.single().blocked}", source.exclusions.isNotEmpty())
+            assertEquals("Excluded particles",book.attempts.single().blocked)
+            assertNull(stats.mae)
+            assertEquals(1,stats.accepted)
+            assertEquals(0,stats.usable)
+            val snapshot = vm.state.value.copy(projectId=sample.projectId,samples=listOf(sample))
+            compose.runOnUiThread {
+                compose.activity.setContent { GranulyxTheme { Column { PilotPanel(snapshot,pilot) } } }
+            }
+            fun tap(text: String) = compose.onNodeWithText(text).performScrollTo().performClick()
+            tap("Attempts")
+            compose.onNodeWithText(sample.label,substring=true).performScrollTo().performClick()
+            tap("Correct repeat 1")
+            tap("Remove mistaken link and reopen repeat")
+            compose.onNodeWithTag("Correction reason").performScrollTo().performTextReplacement("Wrong repeat")
+            tap("Review correction")
+            compose.onNodeWithText("Cancel").performClick()
+            assertEquals(book,store.read())
+            tap("Review correction")
+            compose.onNodeWithText("Confirm correction").performClick()
+            ready()
+            val corrected = store.read()
+            assertTrue(corrected.attempts.isEmpty())
+            assertEquals(id,corrected.corrections.single().before.reportId)
+            assertNotNull(runBlocking { app.repository.get(id)?.report })
+            compose.runOnUiThread { pilot.preview(Uri.fromFile(output)) }
+            ready()
+            assertTrue(pilot.state.value.preview!!.conflicts.isNotEmpty())
+            compose.onNodeWithText("Confirm restore").assertIsNotEnabled()
+            compose.onNodeWithText("Cancel").performClick()
+            val document = Uri.parse("content://com.granulyx.fm.test.quick/pilot/$tag")
+            compose.runOnUiThread { pilot.export(document) }
+            ready()
+            assertTrue(file.delete())
+            compose.runOnUiThread { pilot.refresh() }
+            ready()
+            compose.runOnUiThread { pilot.preview(document) }
+            ready()
+            assertFalse(file.exists())
+            assertEquals(2,pilot.state.value.preview!!.additions)
+            compose.onNodeWithText("Cancel").performClick()
+            assertFalse(file.exists())
+            compose.runOnUiThread { pilot.preview(document) }
+            ready()
+            compose.onNodeWithText("Confirm restore").performClick()
+            ready()
+            assertEquals(corrected,store.read())
+            compose.runOnUiThread { pilot.preview(document) }
+            ready()
+            assertEquals(0,pilot.state.value.preview!!.additions)
+            compose.onNodeWithText("Cancel").performClick()
+            output.writeText("broken")
+            compose.runOnUiThread { pilot.preview(Uri.fromFile(output)) }
+            ready()
+            assertNull(pilot.state.value.preview)
+            assertEquals(corrected,store.read())
+        } finally {
+            File(InstrumentationRegistry.getInstrumentation().context.cacheDir,"pilot-$tag.json").delete()
+            csv.delete()
+            output.delete()
+            if (file.exists() && store.read().sheets.singleOrNull()?.id == tag &&
+                store.read().attempts.all { it.id.startsWith(tag) }) file.delete()
+        }
+    }
+
     @Test fun acceptedFixtureCanSaveReopenCompareAndExportOffline() {
         val first = capture("workflow-first")
         assertTrue(vm.state.value.analysis.toString(), vm.state.value.analysis is AnalysisState.Completed)

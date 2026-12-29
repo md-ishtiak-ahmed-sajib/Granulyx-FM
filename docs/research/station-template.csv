@@ -1,0 +1,11 @@
+position,axis,known_mm,measured_mm,calibration_verified
+center,horizontal,,,
+center,vertical,,,
+top_left,horizontal,,,
+top_left,vertical,,,
+top_right,horizontal,,,
+top_right,vertical,,,
+bottom_left,horizontal,,,
+bottom_left,vertical,,,
+bottom_right,horizontal,,,
+bottom_right,vertical,,,

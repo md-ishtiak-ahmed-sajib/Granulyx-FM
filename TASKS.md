@@ -111,3 +111,45 @@ See [roadmap](docs/FEATURE_ROADMAP.md). Status: all ten software paths are imple
 | APK and performance | Complete: debug APK, checksum, screenshots and evidence | Three paired 128-switch runs/500 transient reports: median missed frames 2.269% → 1.909%; max after main work 10.190 ms; signature/native alignment/build/lint/docs pass |
 
 Delivery: `output/apk/granulyx-fm-yellow-refresh-debug.apk`, SHA-256 `0c137421fed73bc89e175dda74d2425c7657dd02e383e642bcc2354685a4bab0`. Installed Pixel/API 29 copies match. Opt-in probes and emulator-only hardware skips are not counted as passes. Scientific/laboratory gates remain unchanged.
+
+## T32
+
+**[Protocol and contribution evidence](docs/research/plan.md#t32)** depends on T31.
+
+| Implementation | Software verification | Physical or review gate |
+| --- | --- | --- |
+| Initial source matrix, protocol draft, private journal | Document review started | Literature review, protocol freeze and supervisor review pending |
+
+## T33
+
+**[Apparatus and laboratory FM](docs/research/plan.md#t33)** depends on T32 + approved procedure for calculator.
+
+| Implementation | Software verification | Physical or review gate |
+| --- | --- | --- |
+| Practice worksheet, manual and CSV entry, signed difference, revisions and [station checker](docs/research/field-sheet.md#independent-flat-reference-check). Lab FM locked | Arithmetic, pan gate and preview tested | Station checks and independent worksheet parity required |
+
+## T34
+
+**[Paired pilot and validation dashboard](docs/research/plan.md#t34)** depends on T32 frozen + T33 fit and procedure checks.
+
+| Implementation | Software verification | Physical or review gate |
+| --- | --- | --- |
+| Single-batch attempts, dashboard, export, [restore and audited link correction](docs/research/recovery.md), offline pairing | Synthetic parity, isolated Pixel provider restore, duplicate and conflict checks. Real field trial pending | Pilot and reconciled dashboard required |
+
+## T35
+
+**[Particle shape and estimator comparison](docs/research/plan.md#t35)** depends on T34 audited data.
+
+| Implementation | Software verification | Physical or review gate |
+| --- | --- | --- |
+| Constant-factor invariant and offline shape diagnostic | Synthetic test only. No fitted model | Exploratory only until independent validation |
+
+## T36
+
+**[Reproduction and portfolio review](docs/research/plan.md#t36)** depends on T32-T35 evidence or documented shortfall.
+
+| Implementation | Software verification | Physical or review gate |
+| --- | --- | --- |
+| Worked example, private summary generator, video outline and private APK | Device suites and packaging verified | Reproduction, permissions and explicit publication approval required |
+
+[Private pilot build, commands and limits](docs/research/pilot-build.md)

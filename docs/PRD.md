@@ -133,3 +133,15 @@ The current index has 23 feature specifications and 92 acceptance IDs, plus elev
 ## Current visual direction — T31
 
 Apply the 2026-10-10 reference-inspired lemon/black/mint/lavender design to Home, Capture, History, Settings and their existing research, storage and teaching screens. Improve visual hierarchy without changing supported specimen coverage, protocols or claims. Both themes, reduced motion/transparency, readable scientific values and preservation of unfinished work remain required. [Design](DESIGN.md#yellow-refresh--t31), [task](../TASKS.md#t31).
+
+## Planned research milestones
+
+Prioritize reproducible same-specimen experiments, a reviewed laboratory-only calculator and a validation dashboard. Retain the current four tabs. No photo FM or inferred pan mass. [T32–T36 plan](research/plan.md).
+
+## Research pilot build
+
+History → Research pilot provides a practice worksheet, attempt log and validation summary. No automatic yield inference, photo FM or procedure approval. [Pilot instructions](research/pilot-build.md).
+
+## Pilot recovery
+
+[Pilot recovery](research/recovery.md) must retain the original link, record the correction reason and require explicit confirmation. A restore conflict blocks the complete merge.

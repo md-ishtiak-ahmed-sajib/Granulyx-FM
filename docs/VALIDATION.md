@@ -255,3 +255,19 @@ Reproduce with `./scripts/build.ps1 :app:assembleDebug :app:assembleDebugAndroid
 Detailed release JSON, logs, screenshots and the retained earlier failures are in `output/yellow-refresh/`. The native screen examples verify presentation, not laboratory accuracy. [UI matrix](ui-verification.md#yellow-refresh--t31), [task](../TASKS.md#t31).
 
 Final preservation evidence compares the actual preference-file fingerprints and research/draft file inventories before and after testing; they match, as do font scale, camera grant and stay-awake settings. The connected TalkBack harness restores the original accessibility service list. Final Pixel launch reports Status ok. Only the owned API 29 AVD is stopped after verification.
+
+## Planned research milestones
+
+Use paired specimen-level analysis, explicit eligibility and failure denominators. The ten-specimen feasibility pilot cannot establish accuracy for deployment. See the [blank sheet](research/field-sheet.md). [T32–T36 plan](research/plan.md).
+
+## Research pilot build
+
+The pilot build has synthetic parity evidence only. Skip counts, reproducible commands and checksum are recorded separately. [Pilot instructions](research/pilot-build.md).
+
+## Pilot recovery verification
+
+The [restore and correction build](research/recovery.md) has SHA-256 926e0781281d53394987896a5ca68e0fa2d638da9171f09397bab3f3e7c95124. The Pixel 8 Pro installation matched and cold-launched. The phone's original stay-awake setting was restored. No production pilot book was created by the isolated test. The APK still carries version name 0.1.0. Keep the checksum with the file.
+
+Local evidence in output/pilot includes provider.log (four focused cases), recovery-full.log (65 passes, three skips and two failures), recovery-recheck.log (both passed separately) and recovery-final.log (67 passes, three skips, no failures). The first full run encountered a closed camera and a missing Compose hierarchy. The camera test now waits for CameraX OPEN before requesting a photo. The guide test now uses the Settings tab and waits for the density field. No production camera or navigation changes were made. The final full run includes the recovery tests. Do not sum repeated runs.
+
+Run scripts/build.ps1 :core:domain:test :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug --offline with cached dependencies, and python -m unittest discover -s ml. JVM 38 passed and Python 19 passed. Lint recorded zero errors and ten warnings. APK v2 signature, static native segment and ZIP alignment checks passed. This increment did not repeat the separate CV, Room or API 29 suites. Hardware field accuracy, third-party provider behavior and human accessibility review remain open.

@@ -9,7 +9,7 @@ import android.os.ParcelFileDescriptor;
 import android.provider.OpenableColumns;
 import java.io.*;
 
-/** Test APK only. Exposes one synthetic photograph, never private research data. */
+/** Test APK only. Synthetic photograph and isolated pilot test documents only. */
 public final class QuickPhotoTestProvider extends ContentProvider {
     public boolean onCreate() { return true; }
     public String getType(Uri uri) { return "image/jpeg"; }
@@ -18,6 +18,12 @@ public final class QuickPhotoTestProvider extends ContentProvider {
         cursor.addRow(new Object[]{"synthetic-quick.jpg",0}); return cursor;
     }
     public ParcelFileDescriptor openFile(Uri uri,String mode) throws FileNotFoundException {
+        if ("com.granulyx.fm".equals(getCallingPackage()) && uri.getPath() != null && uri.getPath().matches("/pilot/[a-f0-9-]{36}")) {
+            File test = new File(getContext().getCacheDir(), "pilot-" + uri.getLastPathSegment() + ".json");
+            if ("wt".equals(mode)) return ParcelFileDescriptor.open(test, ParcelFileDescriptor.MODE_CREATE
+                    | ParcelFileDescriptor.MODE_TRUNCATE | ParcelFileDescriptor.MODE_WRITE_ONLY);
+            if ("r".equals(mode)) return ParcelFileDescriptor.open(test, ParcelFileDescriptor.MODE_READ_ONLY);
+        }
         if(!"r".equals(mode) || !"/fixture".equals(uri.getPath())) throw new FileNotFoundException();
         File file=new File(getContext().getCacheDir(),"quick-import-test.jpg");
         try(InputStream input=getContext().getAssets().open("synthetic-quick.jpg");OutputStream output=new FileOutputStream(file)) {

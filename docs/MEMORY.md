@@ -1,5 +1,21 @@
 # Project memory
 
+## Publication of the pilot update
+
+The owner authorized publication of the [v0.1.1 software package](../CHANGELOG.md) under the [MIT License](../LICENSE). Earlier private-build notes describe development history. The public package includes synthetic examples and blank templates. No raw study records or private exports are included. Android retains the tested 0.1.0 version name.
+
+## Private pilot recovery update
+
+[Recovery guide](research/recovery.md) and [verification](VALIDATION.md#pilot-recovery-verification) supersede original pilot storage limits. Pixel final app run 67 passed, three skipped after two test synchronization changes. Local output/apk/granulyx-fm-pilot-recovery-debug.apk is installed. Pilot v1 imports and v2 correction history, offline summary generator and independent flat-gauge checker are available. No public upload. Next check real providers and physical fit, review the lab procedure and record independent specimens before any accuracy claim.
+
+## T32–T36 private implementation
+
+[Executed checks, limits and commands](research/pilot-build.md). Installed private APK on Pixel and API 29, with matching hashes. Domain 35 and Python 14 passed. [Worked fixture](research/practice-report.md) tested. No public upload. Additional API 29 private-file round trip passed with the synthetic report correctly excluded from numeric error. Next review the lab procedure, fit, complete provider workflow and station evidence. Earlier planning notes are historical.
+
+## T32–T36 planning update
+
+[Research plan](research/plan.md), [field sheet](research/field-sheet.md), [journal](research/evidence-journal.md) and [tasks](../TASKS.md#t32) drafted. ADB devices, package inspection and on-device SHA-256 confirmed Pixel 8 Pro v0.1.0 matches the published T31 hash. No installation or device data change. Run python scripts/check_docs.py for links. Next obtain the approved blank worksheet, check full specimen fit and complete the literature matrix. No pilot, lab FM release or new public upload. Earlier review dates below refer to the software baseline.
+
 ## Public research build v0.1.0
 
 The [repository guide](../README.md) links the [GitHub release](https://github.com/md-ishtiak-ahmed-sajib/Granulyx-FM/releases/tag/v0.1.0), Pixel screenshots, printable references and reproducible checks. The APK is the existing T31 debug build. No measurement logic or validation status changed.

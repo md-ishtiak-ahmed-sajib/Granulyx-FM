@@ -27,8 +27,13 @@ class CameraCaptureInstrumentedTest {
             val completed = CountDownLatch(1)
             var failure: Exception? = null
             try {
-                compose.runOnUiThread {
+                val camera = compose.runOnIdle {
                     provider.bindToLifecycle(compose.activity,CameraSelector.DEFAULT_BACK_CAMERA,capture)
+                }
+                compose.waitUntil(15_000) {
+                    camera.cameraInfo.cameraState.value?.type == CameraState.Type.OPEN
+                }
+                compose.runOnUiThread {
                     capture.takePicture(ImageCapture.OutputFileOptions.Builder(output).build(),ContextCompat.getMainExecutor(compose.activity),object : ImageCapture.OnImageSavedCallback {
                         override fun onImageSaved(result: ImageCapture.OutputFileResults) { completed.countDown() }
                         override fun onError(error: ImageCaptureException) { failure=error; completed.countDown() }

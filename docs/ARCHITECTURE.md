@@ -146,3 +146,15 @@ CaptureProtocol routes calibration to the controlled-board or free two-reference
 The app UI package owns light/dark Material schemes plus immutable ResearchUiColors provided by PremiumTheme. PrimaryAction isolates the reference-inspired filled action color from Material’s ordinary control ink. StatusRow presents existing evidence with semantic icons/colors; EvidenceRow adapts label/value layout at narrow widths and large font scales. Chart renderers consume explicit estimate/comparison roles, not unrelated primary/secondary UI roles.
 
 ViewModels, saved-state ownership, navigation routes, guide targets and scientific repositories remain unchanged. Theme and launch-resource updates reuse the existing appearance store, with no Room/report/backup migration. Static gradients are remembered and replaced with opaque surfaces when requested. Guide window effects depend on window/theme changes. [Design](DESIGN.md#yellow-refresh--t31), [UI checks](ui-verification.md#yellow-refresh--t31).
+
+## Planned research milestones
+
+Extend existing lab revisions and pure calculators behind a procedure eligibility check. Plan a separate attempt ledger because saved reports omit failed captures. Review backup compatibility before any persistence change. [T32–T36 plan](research/plan.md).
+
+## Research pilot build
+
+PilotViewModel uses a guarded application-scoped PilotStore with private atomic JSON and a separate PilotBook v1. Existing Room, analysis, library backup and scientific schemas remain unchanged. [Pilot instructions](research/pilot-build.md).
+
+## Pilot recovery
+
+[PilotRecovery](../core/domain/src/main/kotlin/com/granulyx/fm/domain/PilotRecovery.kt) validates active entries and prior correction sequences. The ViewModel checks local sample IDs and reconstructs report links before preview and confirmation. The atomic store compares the reviewed base with the current book before writing. The provider picker has no broad storage permission.

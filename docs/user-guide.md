@@ -225,3 +225,11 @@ A patterned curved plate with overlapping stones may be rejected. Your unmarked 
 ## Appearance
 
 Choose System, Light, or Dark in Settings. The light theme uses pale yellow with black actions. Mint marks selected controls; it does not prove measurement accuracy. Read the icon and words for each quality check. Turn on Reduce motion or Reduce transparency for simpler presentation. Your reports keep the same measurements and assumptions when the appearance changes.
+
+## Research pilot build
+
+Open History → Research pilot. Select Worksheet for practice masses, Attempts for rejections or saved photos, and Validation for coarse comparisons. Keep JSON private and separate from backups. Use practice specimens until your procedure is reviewed. [Pilot instructions](research/pilot-build.md).
+
+## Pilot recovery
+
+Open History → Research pilot. Export the library and pilot separately. Restore the library first, then choose Restore pilot JSON and inspect the counts. To fix a link, open Attempts, select the specimen and method, and tap Correct repeat. Enter a reason and review the change. [Recovery guide](research/recovery.md).

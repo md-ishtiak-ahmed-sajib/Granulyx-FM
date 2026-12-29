@@ -81,3 +81,11 @@ T30 adds a second experimental protocol. Entry: buildable existing app and retai
 ## Yellow presentation increment
 
 T31 exits implementation and automated software verification on 2026-10-27: exact-color/contrast audits, native large-text and full device workflows, matched Pixel no-regression timing, connected accessibility controls and APK/checksum delivery pass. Outdoor readability and human TalkBack speech/complete order remain manual checks. [Task](../TASKS.md#t31), [design](DESIGN.md#yellow-refresh--t31), [evidence](VALIDATION.md#yellow-refresh-verification--2026-10-27). No physical/laboratory validation gate is closed by restyling.
+
+## Planned research milestones
+
+Weeks 1-3 cover design and practice, 4-7 paired observations and dashboard checks, 8-10 shape analysis and expansion decisions, 11-12 reproduction and a private release candidate. Advance only with evidence. [T32–T36 plan](research/plan.md).
+
+## Research pilot build
+
+T32–T36 have a private practice build. Physical collection, supervisor review and publication remain gated. [Pilot instructions](research/pilot-build.md).

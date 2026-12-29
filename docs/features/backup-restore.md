@@ -40,3 +40,7 @@ Cleaner interruption tests on Pixel/API 29 verify the newer backup survives forc
 ## Quick-photo integration — T30
 
 New library archives use manifest 2 and preserve schema-4 quick profiles, physical verification, area, acquisition metadata and lineage. Streaming verification accepts version 1 for older reports; schema-4 reports cannot be mislabeled as version 1. Restore does not apply profiles automatically. The cleaner uses this same validation/retention path without extracting images. See [Quick photo](quick-photo.md).
+
+## Pilot recovery
+
+Pilot JSON is a separate restore operation under History. It requires existing matching samples and original saved reports. Ordinary ZIP restore does not contain the pilot. [Instructions](../research/recovery.md).

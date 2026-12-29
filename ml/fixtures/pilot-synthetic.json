@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "sheets": [
+    {
+      "id": "r",
+      "sample": "s",
+      "timestamp": 1,
+      "unit": "g",
+      "start": 110,
+      "retained": [
+        10,
+        20,
+        30,
+        40,
+        5
+      ],
+      "reference": "synthetic",
+      "aperturesUm": [
+        19000,
+        12500,
+        9500,
+        4750
+      ],
+      "sampleConfirmed": true
+    }
+  ],
+  "attempts": [
+    {
+      "sample": "s",
+      "protocol": "CONTROLLED_TRAY",
+      "setupSeconds": null,
+      "processingSeconds": null,
+      "blocked": null,
+      "id": "1",
+      "timestamp": 2,
+      "repeat": 1,
+      "reason": "Blur",
+      "reportId": null,
+      "captureId": null,
+      "hash": null,
+      "fractions": null,
+      "cohort": null
+    },
+    {
+      "sample": "s",
+      "protocol": "CONTROLLED_TRAY",
+      "setupSeconds": null,
+      "processingSeconds": null,
+      "blocked": null,
+      "id": "2",
+      "timestamp": 3,
+      "repeat": 1,
+      "reason": "",
+      "reportId": "run1",
+      "captureId": "capture1",
+      "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "fractions": [
+        0.2,
+        0.1,
+        0.3,
+        0.4
+      ],
+      "cohort": "v1"
+    },
+    {
+      "sample": "s",
+      "protocol": "CONTROLLED_TRAY",
+      "setupSeconds": null,
+      "processingSeconds": null,
+      "blocked": null,
+      "id": "3",
+      "timestamp": 4,
+      "repeat": 2,
+      "reason": "",
+      "reportId": "run2",
+      "captureId": "capture2",
+      "hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "fractions": [
+        0.1,
+        0.2,
+        0.3,
+        0.4
+      ],
+      "cohort": "v1"
+    }
+  ]
+}

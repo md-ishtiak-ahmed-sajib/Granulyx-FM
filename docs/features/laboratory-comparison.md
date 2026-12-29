@@ -36,3 +36,11 @@ Manual entry and bounded CSV preview/atomic commit, immutable revisions, full la
 ### Presentation refresh — T31
 
 Use the current [lemon/black/mint/lavender design](../DESIGN.md#yellow-refresh--t31) and shared action/status/evidence components. Preserve existing inputs, handlers, scientific status, saved provenance, guide targets and acceptance IDs. [Executed UI evidence](../ui-verification.md#yellow-refresh--t31) records verification separately from laboratory validation.
+
+## Planned research milestones
+
+T33 proposes standalone procedure-controlled entry. T34 keeps configuration mismatch blocking until an exact reviewed mapping exists. Current T18 behavior remains unchanged. [T32–T36 plan](../research/plan.md).
+
+## Research pilot build
+
+The pilot worksheet keeps its own versioned practice revisions separate from T18. A missing pan blocks Save. CSV preview requires a single matching label. [Pilot instructions](../research/pilot-build.md).

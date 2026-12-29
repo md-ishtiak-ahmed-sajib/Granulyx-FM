@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-DOCUMENTS = [ROOT / name for name in ('README.md','AGENTS.md','TASKS.md','ml/README.md')] + sorted((ROOT/'docs').rglob('*.md'))
+DOCUMENTS = [ROOT / name for name in ('README.md','CHANGELOG.md','AGENTS.md','TASKS.md','ml/README.md')] + sorted((ROOT/'docs').rglob('*.md'))
 
 
 def anchors(path):

@@ -12,6 +12,19 @@ class ResearchContractsTest {
         val d = GradationCalculator.fromMasses(DefaultCoarseConfiguration,listOf(.1,.2,.3,.4,null),Coverage.VISIBLE_COARSE_ONLY)
         return AnalysisResult(id,"Sample-01",CaptureMetadata(2970,2100,1,"camera","acquisition-device",123,hash),calibration,emptyList(),emptyList(),d,GradationCalculator.rows(d),FinenessModulusCalculator().calculate(d),DiagnosticDistributions(emptyList(),emptyList(),emptyList()),QualityEvidence(99.0,100.0,.1,emptyList()),MassAssumptions(),provenance = RunProvenance("sample","project",id,456,"processing-device"))
     }
+    @Test fun pilotRequiresMatchingSourceAndPreservesExclusions() {
+        val r = report()
+        val a = PilotAttempt("attempt","sample",1,CaptureProtocol.CONTROLLED_TRAY,1,"")
+        val linked = PilotStudy.link(a,r)
+        assertEquals(4, linked.fractions!!.size)
+        assertEquals(r.capture.sourceSha256, linked.hash)
+        assertFails { PilotStudy.link(a.copy(sample="other"),r) }
+        assertFails { PilotStudy.link(a.copy(protocol=CaptureProtocol.QUICK_REFERENCE),r) }
+        val blocked = PilotStudy.link(a,r.copy(exclusions=listOf(ParticleExclusion(1,"edge",emptyList(),1.0))))
+        assertNull(blocked.fractions)
+        assertNotNull(blocked.blocked)
+    }
+
     private fun lab() = LaboratoryRecord("lab","sample",DefaultCoarseConfiguration,listOf(.1,.2,.3,.4,.5),1000,"fixture",true)
     @Test fun laboratoryNormalizesCommonCoarseWithoutImputingPan() {
         val result = LaboratoryComparisonCalculator.compare(report(),lab())

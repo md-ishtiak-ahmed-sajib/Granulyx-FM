@@ -41,3 +41,15 @@ See [workflow commands](../ml/README.md), [Gradation](features/gradation.md), [V
 ## Protocol identity
 
 Schema-4 reports retain sample/capture/run identities and explicitly identify CONTROLLED_TRAY or QUICK_REFERENCE. Dataset metadata capture_protocol defaults to CONTROLLED_TRAY only for legacy datasets. Audit rejects protocol mismatches and preserves one selected run per photograph, original-image hash checks and physical-sample splitting. Train separate compatible artifacts; do not mix protocols silently. Imported acquisition metadata may be unknown. [Quick specification](features/quick-photo.md).
+
+## Planned research milestones
+
+Keep source, lot, specimen, presentation, batch, attempt, capture and run distinct in the private study ledger. Preserve failures and group related data before splitting. The proposed ledger is separate from dataset-v1. [T32–T36 plan](research/plan.md).
+
+## Research pilot build
+
+Pilot v1 JSON is a separate analysis input for ml/pilot.py. It cannot be imported as a production laboratory dataset. Keep exports private. Save report archives separately and link by source hashes. [Pilot instructions](research/pilot-build.md).
+
+## Pilot recovery
+
+Pilot v2 corrections are historical evidence. Count only active attempts and keep the correction count. Never treat prior links as additional photographs. These exports are separate from training data. [Operational rules](research/recovery.md).
