@@ -6,6 +6,7 @@ import androidx.room.Room
 import android.database.sqlite.SQLiteDatabase
 import com.granulyx.fm.model.*
 import com.granulyx.fm.domain.*
+import kotlinx.serialization.encodeToString
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.flow.first
 import org.junit.*
@@ -48,9 +49,10 @@ class RepositoryInstrumentedTest {
         File(source,"original.jpg").delete()
         try { repository.save(r,source.path); fail("Incomplete save accepted") } catch (_:IllegalStateException) { }
         assertNull(repository.get(r.id))
-        File(root,"saved/orphan-pending").apply { mkdirs(); File(this,"partial.jpg").writeText("partial") }
+        val abandoned = File(root,"saved/${UUID.randomUUID()}-pending").apply { mkdirs(); File(this,"partial.jpg").writeText("partial") }
+        val unknown = File(root,"saved/unknown-folder").apply { mkdirs() }
         repository.recover()
-        assertFalse(File(root,"saved/orphan-pending").exists())
+        assertFalse(abandoned.exists()); assertTrue(unknown.exists())
     }
     @Test fun migrationPreservesLegacyWithoutInventingProvenance() = runBlocking {
         val name="migration-${UUID.randomUUID()}.db"
@@ -62,11 +64,31 @@ class RepositoryInstrumentedTest {
             db.execSQL("INSERT INTO analyses VALUES (1,123,'COARSE_AGGREGATE',2.5,0.5,'old',NULL,'old-device',100,100,0.0,'unknown')")
             db.version=1
         }
-        val migrated=Room.databaseBuilder(context,GranulyxDatabase::class.java,name).addMigrations(GranulyxDatabase.MIGRATION_1_2).build()
+        val migrated=Room.databaseBuilder(context,GranulyxDatabase::class.java,name).addMigrations(GranulyxDatabase.MIGRATION_1_2,GranulyxDatabase.MIGRATION_2_3).build()
         try {
             val r=RoomAnalysisRepository(migrated,File(root,"legacy-files")).get("legacy-1")!!
             assertTrue(r.summary.legacy); assertNull(r.report); assertNull(r.summary.fm)
             assertEquals(2.5,migrated.analysisDao().legacy(1)!!.fm!!,0.0)
         } finally { migrated.close(); context.deleteDatabase(name) }
     }
+    @Test fun schemaTwoPayloadSurvivesUpgradeWithoutInventedIdentity() = runBlocking {
+        val name="migration-two-${UUID.randomUUID()}.db"
+        val file=context.getDatabasePath(name).apply { parentFile!!.mkdirs() }
+        val payload = ReportJson.encodeToString(report().copy(schemaVersion = 2)).replace(",\"provenance\":null", "")
+        SQLiteDatabase.openOrCreateDatabase(file,null).use { db ->
+            db.execSQL("CREATE TABLE analyses (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, createdAtEpochMs INTEGER NOT NULL, materialType TEXT NOT NULL, fm REAL, confidence REAL NOT NULL, algorithmVersion TEXT NOT NULL, modelVersion TEXT, device TEXT NOT NULL, widthPx INTEGER NOT NULL, heightPx INTEGER NOT NULL, pixelsPerMm REAL NOT NULL, qualityProblems TEXT NOT NULL)")
+            db.execSQL("CREATE TABLE analysis_images (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, analysisId INTEGER NOT NULL, imagePath TEXT NOT NULL)")
+            db.execSQL("CREATE TABLE sieve_results (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, analysisId INTEGER NOT NULL, sieveMm REAL NOT NULL, estimatedMass REAL NOT NULL, percentRetained REAL NOT NULL, cumulativePercentRetained REAL NOT NULL, percentPassing REAL NOT NULL)")
+            db.execSQL("CREATE TABLE reports (id TEXT NOT NULL PRIMARY KEY, sampleId TEXT NOT NULL, createdAtEpochMs INTEGER NOT NULL, particleCount INTEGER NOT NULL, fm REAL, method TEXT NOT NULL, payload TEXT NOT NULL, schemaVersion INTEGER NOT NULL)")
+            db.execSQL("CREATE TABLE profiles (id TEXT NOT NULL PRIMARY KEY, payload TEXT NOT NULL)")
+            db.execSQL("INSERT INTO reports VALUES ('report','sample',1,1,NULL,'GEOMETRIC',?,2)",arrayOf(payload)); db.version=2
+        }
+        val migrated=Room.databaseBuilder(context,GranulyxDatabase::class.java,name).addMigrations(GranulyxDatabase.MIGRATION_2_3).build()
+        try {
+            assertEquals(payload,migrated.analysisDao().report("report")!!.payload)
+            val old=RoomAnalysisRepository(migrated,File(root,"schema-two")).get("report")!!.report!!
+            assertEquals(2,old.schemaVersion); assertNull(old.provenance); assertTrue(migrated.analysisDao().links().isEmpty())
+        } finally { migrated.close(); context.deleteDatabase(name) }
+    }
+
 }

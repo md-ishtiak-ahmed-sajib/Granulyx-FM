@@ -30,7 +30,7 @@ def main():
             links+=1
             if not linked.is_relative_to(ROOT) or not linked.is_file(): failures.append(f'{path.relative_to(ROOT)}: missing {target}')
             elif parsed.fragment and linked.suffix=='.md' and unquote(parsed.fragment) not in anchors(linked): failures.append(f'{path.relative_to(ROOT)}: missing anchor {target}')
-    expected={'camera':'CAM','calibration':'CAL','image-analysis':'PIPE','particle-segmentation':'SEG','gradation':'GRAD','fm-calculation':'FM','results':'RES','history':'HIST','export':'EXP','settings':'SET'}
+    expected={'camera':'CAM','calibration':'CAL','image-analysis':'PIPE','particle-segmentation':'SEG','gradation':'GRAD','fm-calculation':'FM','results':'RES','history':'HIST','export':'EXP','settings':'SET','help-and-tour':'HELP','laboratory-comparison':'LAB','draft-recovery':'DRAFT','sample-manager':'SAMPLE','capture-checklist':'LIVE','particle-inspector':'PART','repeatability':'REPEAT','backup-restore':'BACKUP','tray-verification':'TRAY','projects-notes':'PROJ','reanalysis':'REAN','storage-cleaner':'CLEAN','quick-photo':'QUICK'}
     sections=['Purpose and user flow','Inputs and outputs','Interfaces and ownership','Failure states','Persistence impact','Validation','Current and future status']
     for name,prefix in expected.items():
         path=ROOT/f'docs/features/{name}.md'; text=path.read_text(encoding='utf-8')
@@ -38,7 +38,11 @@ def main():
             if f'## {section}' not in text: failures.append(f'{name}: missing {section}')
         for index in range(1,5):
             if f'- {prefix}-{index}:' not in text: failures.append(f'{name}: missing {prefix}-{index}')
-    print(f'Checked {len(DOCUMENTS)} documents, {links} local links and 40 feature acceptance IDs.')
+    matrix=(ROOT/'docs/screen-tour-verification.md').read_text(encoding='utf-8')
+    contextual=re.findall(r'^\| (CT-\d{2}) \|',matrix,re.M)
+    if len(contextual)!=11 or set(contextual)!={f'CT-{index:02}' for index in range(1,12)}:
+        failures.append('Contextual-tour matrix must contain CT-01 through CT-11 once each.')
+    print(f'Checked {len(DOCUMENTS)} documents, {links} local links, {len(expected)*4} feature acceptance IDs and {len(contextual)} contextual checks.')
     if failures: raise SystemExit('\n'.join(failures))
     print('Documentation links and feature structure pass.')
 

@@ -27,18 +27,27 @@ object ResearchPdfExporter {
             layout.chart(report)
             layout.paragraph("Confidence: quality evidence is available. Statistical uncertainty and laboratory agreement have not been established.")
             layout.heading("Calibration and assumptions")
-            layout.paragraph("${report.particles.size} accepted particles; ${report.exclusions.size} excluded contours. Four-marker profile ${report.calibration.profile.id}, version ${report.calibration.profile.version}.")
-            layout.paragraph("Scale: ${number(report.calibration.pixelsPerMm)} pixels/mm; native: ${number(report.calibration.nativePixelsPerMm)} pixels/mm. Held-out marker error: ${number(report.calibration.heldOutErrorPx)} px.")
+            layout.paragraph("${report.particles.size} accepted particles; ${report.exclusions.size} excluded contours. ${report.calibration.profile.protocol} profile ${report.calibration.profile.id}, version ${report.calibration.profile.version}.")
+            layout.paragraph("Scale: ${number(report.calibration.pixelsPerMm)} pixels/mm; native: ${number(report.calibration.nativePixelsPerMm)} pixels/mm. Held-out marker error: ${report.calibration.heldOutErrorPx?.let { "${number(it)} px" } ?: "Not applicable"}.")
+            report.calibration.referenceDimensionError?.let { layout.paragraph("Independent reference dimensional discrepancy: ${number(it*100)} percent. Provisional rejection checks do not establish accuracy.") }
+            report.calibration.sampleRegion?.let { layout.paragraph("Confirmed sample area (oriented native pixels): ${number(it.left)}, ${number(it.top)}, ${number(it.right)}, ${number(it.bottom)}; flat surface confirmed: ${report.flatSurfaceConfirmed}.") }
             layout.paragraph("Method: ${report.distribution.method}. Density: ${number(report.assumptions.densityKgPerM3)} kg/m3; thickness coefficient: ${number(report.assumptions.thicknessFactor)}.")
             layout.heading("Provenance and limitations")
             listOf("Report ID: ${report.id}","Report schema: ${report.schemaVersion}; algorithm: ${report.algorithmVersion}",
                 "Model: ${report.model?.version ?: "untrained geometric baseline"}; dataset: ${report.model?.datasetVersion ?: "none"}",
                 "Device: ${report.capture.device}; camera: ${report.capture.cameraId}",
                 "Native capture: ${report.capture.nativeWidth} x ${report.capture.nativeHeight}; EXIF orientation: ${report.capture.exifOrientation}",
-                "Captured at epoch milliseconds: ${report.capture.createdAtEpochMs}",
+                "Acquisition: ${report.capture.acquisitionSource}; captured at epoch milliseconds: ${if(report.capture.acquisitionTimeKnown) report.capture.createdAtEpochMs.toString() else "Unknown"}",
                 "Source SHA-256: ${report.capture.sourceSha256 ?: "unavailable in legacy report"}",
                 "Focus variance: ${number(report.quality.focusVariance)}; coverage: ${report.distribution.coverage}")
                 .forEach(layout::paragraph)
+            layout.paragraph("Reference printing recorded as verified: ${report.calibration.profile.printScaleVerified}.")
+            report.provenance?.let { p ->
+                layout.paragraph("Physical sample UUID: ${p.sampleUuid}; project: ${p.projectId}.")
+                layout.paragraph("Source capture ID: ${p.captureId}; parent run: ${p.parentRunId ?: "original run"}.")
+                layout.paragraph("Processing device: ${p.processingDevice}; processed at epoch milliseconds: ${p.processedAtEpochMs}.")
+                layout.paragraph("Physical reference verification ID: ${p.verificationId ?: "not recorded"}.")
+            }
             (report.calibration.limitations + report.quality.warnings + report.distribution.warnings).forEach(layout::paragraph)
             report.exclusions.groupingBy { it.reason }.eachCount().forEach { (reason,count) -> layout.paragraph("Excluded $count contours: $reason") }
             layout.paragraph("Use physical sieve testing as ground truth. This report does not establish standards certification or laboratory equivalence. Export the JSON or photograph/report bundle for full particle and image provenance.")
@@ -72,16 +81,22 @@ object ResearchPdfExporter {
         fun paragraph(text: String) {
             paint.textSize=10f; paint.typeface=Typeface.DEFAULT; paint.color=Color.DKGRAY
             // Break even long identifiers and hashes, so provenance never clips.
+            val lines = mutableListOf<String>()
             text.replace('\n',' ').replace('\r',' ').chunked(2000).forEach { chunk ->
                 var remaining=chunk.trim()
                 while(remaining.isNotEmpty()) {
-                    paint.textSize=10f; paint.typeface=Typeface.DEFAULT; paint.color=Color.DKGRAY
                     val fit=paint.breakText(remaining,true,499f,null).coerceAtLeast(1)
                     val lastSpace=remaining.take(fit).lastIndexOf(' ')
                     val end=if(fit<remaining.length && lastSpace>0) lastSpace else fit
-                    room(15f); paint.textSize=10f; paint.typeface=Typeface.DEFAULT; paint.color=Color.DKGRAY
-                    page.canvas.drawText(remaining.take(end),48f,y,paint); y+=15f; remaining=remaining.drop(end).trimStart()
+                    lines += remaining.take(end); remaining=remaining.drop(end).trimStart()
                 }
+            }
+            // Keep ordinary paragraphs together; genuinely page-long text can still span pages.
+            val height = lines.size*15f+5f
+            if(height <= 728f) room(height)
+            lines.forEach { line ->
+                room(15f); paint.textSize=10f; paint.typeface=Typeface.DEFAULT; paint.color=Color.DKGRAY
+                page.canvas.drawText(line,48f,y,paint); y+=15f
             }
             y+=5f
         }

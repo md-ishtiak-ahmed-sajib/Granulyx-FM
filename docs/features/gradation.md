@@ -38,3 +38,7 @@ Save sieve configuration including FM flags, pan/overflow policy, mass units, ba
 ## Current and future status
 
 The coarse domain contract now uses integer-micrometre retaining intervals, explicit pan/unknown handling, calibrated mm/mm²/kg units, geometric mass, and diagnostic count/area/volume fractions. The Python workflow audits paired data, freezes physical-sample splits, fits nonnegative regularized outputs and writes held-out metrics/plots. A calibrated model still awaits the user’s paired data and review.
+
+## Quick-photo integration — T30
+
+Both capture protocols report the visible accepted coarse fraction using geometric mass. Quick pan remains unknown; normalization never substitutes zero for unobserved fines. Count/area remain diagnostics. Comparing different protocols is viewing only; numerical comparisons and repeatability require matching protocol/profile/settings. See [Quick photo](quick-photo.md).

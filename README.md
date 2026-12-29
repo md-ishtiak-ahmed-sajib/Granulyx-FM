@@ -1,14 +1,59 @@
 # Granulyx FM
 
-An offline Android research app for estimating the gradation of photographed coarse aggregate approximately 4.75–20 mm. Four calibrated DICT_4X4_50 markers on the A4 tray, CameraX and classical OpenCV supply geometry; an explicit geometric mass baseline supplies the reported estimate. Physical sieve analysis remains the ground truth.
+**Can a phone photograph estimate how a sample of crushed stone would separate across sieves?** Granulyx FM is an offline Android research app for investigating that question with coarse aggregate approximately 4.75–20 mm across.
 
-Capture, calibration, analysis, result table/chart/overlay, saved history/comparison, settings and CSV/JSON/ZIP/PDF export are implemented. Software tests run on the Pixel 8 Pro. Printed-tray accuracy and paired laboratory calibration remain open. Default coarse coverage is visible-only and its configuration has no FM summation series, so FM is unavailable with an explanation. Fine aggregate and neural inference are deferred.
+[Download Android APK](https://github.com/md-ishtiak-ahmed-sajib/Granulyx-FM/releases/download/v0.1.0/granulyx-fm-yellow-refresh-debug.apk) · [Release notes and checksum](https://github.com/md-ishtiak-ahmed-sajib/Granulyx-FM/releases/tag/v0.1.0) · [User guide](docs/user-guide.md) · [Measurement method](docs/ALGORITHM.md) · [Test evidence](docs/VALIDATION.md)
+
+<p>
+  <img src="docs/screenshots/light-home.png" width="30%" alt="Home with new analysis and reference preparation guidance">
+  <img src="docs/screenshots/light-capture.png" width="30%" alt="Capture setup with two methods and a physical sample identifier">
+  <img src="docs/screenshots/dark-settings.png" width="30%" alt="Dark appearance and tray settings">
+</p>
+
+## What the image can tell us
+
+A sieve test weighs material retained at each opening. A photograph shows outlines. Granulyx uses printed references to convert pixels into millimetres, separates visible particles with OpenCV and estimates mass from geometry, assumed thickness and density. It groups those estimates by sieve opening. Counting stones alone would give a small chip the same weight as a large stone.
+
+**The result describes the visible coarse fraction.** Hidden particles, variable thickness and missing fines limit what can be inferred. Pan mass is unknown. Neither photo workflow reports fineness modulus (FM). Physical sieve measurements on the same specimens are needed to evaluate accuracy.
+
+## Try it in two minutes
+
+1. Install the debug APK on Android 10 or later. Compare its SHA-256 with the release checksum before installation.
+2. Open **Home → Start tour**. Explore a sample report, comparison and export without taking a photo or writing a real record.
+3. For a real specimen, choose a method below. Print at 100%, measure the scale and marker edges, and record the readings in Settings.
+4. Spread dry stones in one layer with gaps. Enter a sample ID, capture the image and review the outlines and exclusions before saving.
+
+| Method | Preparation | Tradeoff |
+| --- | --- | --- |
+| Controlled tray · default | [Dark tray](app/src/main/assets/trays/granulyx-tray-dark-v1.pdf) or [light tray](app/src/main/assets/trays/granulyx-tray-light-v1.pdf) with four markers | Fixed sample area and stronger geometric checks |
+| [Quick photo](docs/features/quick-photo.md) · experimental | [Dark](app/src/main/assets/trays/granulyx-quick-reference-dark-v1.pdf) or [light](app/src/main/assets/trays/granulyx-quick-reference-light-v1.pdf) reference cards on opposite sides | Camera or JPEG import with manual area confirmation. More sensitive to placement and background |
+
+An unmarked photograph cannot establish physical dimensions. Both methods require verified references on the same plane as the sample base.
+
+## How to evaluate the project
+
+- **Inspect a measurement.** Review the source image, particle overlay, estimated gradation, exclusions and recorded assumptions. Saved reports support CSV, JSON, PDF and ZIP export.
+- **Test repeatability.** Photograph the same specimen again under its existing ID. [Repeatability](docs/features/repeatability.md) measures variation across distinct captures. Reprocessing one photograph does not create another independent observation.
+- **Test accuracy separately.** Enter or import physical retained masses using the [laboratory workflow](docs/features/laboratory-comparison.md). Compare only compatible fractions and retain the complete laboratory distribution separately. The [dataset protocol](docs/DATASET.md) keeps photographs of one specimen together when splitting research data.
+- **Review implementation evidence.** The [verification record](docs/VALIDATION.md#yellow-refresh-verification--2026-10-27) covers Pixel 8 Pro and Android 10 emulator tests, calibration fixtures and UI performance. Laboratory validation, outdoor readability and human screen-reader review remain open.
+
+## Explore the code
+
+| Module | Responsibility |
+| --- | --- |
+| [app](app/build.gradle.kts) | Kotlin, Jetpack Compose, CameraX, navigation and report export |
+| [core:model](core/model/build.gradle.kts) | Measurement records, units and provenance |
+| [core:cv](core/cv/build.gradle.kts) | Reference detection, planar correction and particle segmentation |
+| [core:domain](core/domain/build.gradle.kts) | Pure Kotlin sizing, mass estimation, sieve calculations and comparisons |
+| [core:data](core/data/build.gradle.kts) | Room persistence, recoverable sessions and backup |
+| [ml](ml/README.md) | Python research tools for paired observations and calibration experiments |
 
 ## Build and test
 
-Requires Windows, Python and JDK 17/Android SDK. The optional bootstrap installs project-local tooling without changing system PATH. Android Studio is useful for editing/emulators, while the same project builds from CLI.
+The commands below use Windows PowerShell, Python 3.11, JDK 17 and Android SDK 35. Review Android SDK licenses before using the bootstrap script, which accepts them automatically. The optional bootstrap installs project-local tooling without changing system PATH. Android Studio is useful for editing/emulators, while the same project builds from CLI.
 
 ```powershell
+python -m pip install -r ml/requirements.txt
 python scripts/bootstrap.py
 ./scripts/build.ps1 :core:domain:test :app:assembleDebug :app:lintDebug
 ./scripts/test-device.ps1 -Serial YOUR_ADB_SERIAL
@@ -19,13 +64,9 @@ python scripts/check_native.py app/build/outputs/apk/debug/app-debug.apk
 
 Use `--offline` with build.ps1 or `-Offline` with test-device.ps1 after dependencies are cached. Select an authorized, unlocked device from `adb devices`; tests temporarily keep it awake and restore its previous power setting. The pinned stack is JDK 17, Gradle 8.9, AGP 8.7.2, Kotlin 2.1.21, Room 2.7.2 and OpenCV 4.12; minimum SDK 29 and compile/target 35. Android Studio should use JDK 17 for this project.
 
-Build output: `app/build/outputs/apk/debug/app-debug.apk`. This is a debug-signed research APK. Install with `adb -s YOUR_ADB_SERIAL install -r ...`. Gradle connected tests may remove the tested APK afterward; reinstall the build when ready to use it.
+In Android Studio, open **Settings → Build, Execution, Deployment → Build Tools → Gradle**. Select `GRADLE_LOCAL_JAVA_HOME` and set its JDK path to the directory recorded in `.tools/jdk-home.txt`, then apply and sync the project. Studio stores this machine-local path in ignored `.gradle/config.properties`. A JDK 21 selection alone does not supply the JDK 17 toolchain required by `core:model` and `core:domain`; an undiscovered JDK 17 causes source-set and dependency-resolution failures during sync.
 
-## First physical capture
-
-Open Settings and export a dark/light tray, print at actual size/100%, measure its 100 mm bar and 30 mm marker edges, then confirm physical print scale in Settings. Enter a physical sample ID, place dry separated coarse particles inside the ROI, include all four markers, focus and capture. Invalid images produce recapture guidance. Save accepted results before export. Every result retains its actual settings/provenance and research disclaimer.
-
-No laboratory dataset or reviewed calibration model is bundled. Use the [dataset contract](docs/DATASET.md) and [research commands](ml/README.md) for actual photo/sieve pairs. Synthetic tests are not scientific validation.
+Build output: `app/build/outputs/apk/debug/app-debug.apk`. This is a debug-signed research APK. Install with `adb -s YOUR_ADB_SERIAL install -r app/build/outputs/apk/debug/app-debug.apk`. The device script requests that APKs remain installed after tests, preserving app data; direct Gradle connected-test invocations should also use `-Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true`. Reinstall with `-r` when delivering the latest build. For direct connected-test commands, set `$env:ANDROID_SERIAL = 'YOUR_ADB_SERIAL'` as well; the injected serial property alone may still discover other connected devices. The device script sets this environment variable.
 
 ## Documentation index
 
@@ -37,5 +78,8 @@ No laboratory dataset or reviewed calibration model is bundled. Use the [dataset
 | [Phases](docs/PHASES.md) | Implementation/software/physical milestones and exit gates |
 | [Design](docs/DESIGN.md) | Material 3, typography, guidance, tables/charts and accessibility |
 | [Memory](docs/MEMORY.md) | Actual state, evidence, limitations and next work |
+| [User guide](docs/user-guide.md) | Short instructions, features, limitations and tour chapters |
 
-Read [Tasks](TASKS.md) for remaining dependencies and [AGENTS.md](AGENTS.md) for agent guidance. Specialized documents: [Algorithm](docs/ALGORITHM.md), [Validation](docs/VALIDATION.md), [Dataset](docs/DATASET.md), [Decisions](docs/DECISIONS.md). Ten feature specifications are linked from the [feature index](docs/PRD.md#feature-index). The notebook's six headings provide organization; the approved coarse-first plan defines product scope.
+Read [Tasks](TASKS.md) for remaining dependencies and [AGENTS.md](AGENTS.md) for agent guidance. Specialized documents: [Algorithm](docs/ALGORITHM.md), [Validation](docs/VALIDATION.md), [Dataset](docs/DATASET.md), [Decisions](docs/DECISIONS.md). Twenty-three feature specifications with 92 acceptance IDs are linked from the [feature index](docs/PRD.md#feature-index), including [Help and tour](docs/features/help-and-tour.md).
+
+[UI verification](docs/ui-verification.md) · [Contextual guide checks](docs/screen-tour-verification.md) · [Offline interactive preview](design/yellow-preview.html) (download the HTML and open it locally).

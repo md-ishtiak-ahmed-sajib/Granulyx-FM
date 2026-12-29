@@ -49,6 +49,8 @@ def audit(directory):
         raise ValueError('Sieve apertures must be unique descending integer micrometres')
     if not metadata['version'] or metadata['coverage'] != 'VISIBLE_COARSE_ONLY':
         raise ValueError('Only explicitly matched photographed coarse specimens are supported')
+    if metadata.get('capture_protocol', 'CONTROLLED_TRAY') not in ('CONTROLLED_TRAY', 'QUICK_REFERENCE'):
+        raise ValueError('Unknown capture protocol')
     keys = [str(x) for x in apertures] + ['pan']
     masses = {}
     for row in rows(directory / 'sieves.csv'):
@@ -81,10 +83,33 @@ def audit(directory):
         if report.get('capture', {}).get('sourceSha256') != digest:
             raise ValueError('Original image hash does not match the saved report; re-export the paired bundle')
         configuration = report['distribution']['configuration']
-        if report['sampleId'] != sample or report['id'] != capture_id or report['schemaVersion'] != 2:
+        provenance = report.get('provenance')
+        if report.get('schemaVersion') in (3, 4) and provenance:
+            identities_match = provenance.get('sampleUuid') == sample and provenance.get('captureId') == capture_id and report['id'] == capture.get('analysis_id')
+        else:
+            identities_match = report.get('schemaVersion') in (2, 3) and not provenance and report['sampleId'] == sample and report['id'] == capture_id
+        if not identities_match:
             raise ValueError('Report and dataset identities do not match')
         if [s['apertureUm'] for s in configuration['sieves']] != apertures or report['distribution']['coverage'] != metadata['coverage']:
             raise ValueError('Sieve or coverage mismatch')
+        protocol = report['calibration']['profile'].get('protocol', 'CONTROLLED_TRAY')
+        if protocol != metadata.get('capture_protocol', 'CONTROLLED_TRAY'):
+            raise ValueError('Capture protocol mismatch; train a separate compatible artifact')
+        if protocol == 'QUICK_REFERENCE':
+            error = report['calibration'].get('referenceDimensionError')
+            if report.get('schemaVersion') != 4 or not report.get('flatSurfaceConfirmed') or report['calibration'].get('sampleRegion') is None or error is None or not np.isfinite(error) or not 0 <= error <= .02:
+                raise ValueError('Quick report lacks verified protocol evidence')
+            calibration = report['calibration']; profile = calibration['profile']; region = calibration['sampleRegion']
+            corners = calibration.get('observations', [])
+            if (profile.get('id') != 'quick-two-marker-v1' or profile.get('version') != 1 or profile.get('markerSizeMm') != 30
+                    or calibration.get('heldOutErrorPx') is not None or sorted(m.get('id', -1) for m in corners) != [10, 11]
+                    or any(len(m.get('corners', [])) != 4 or any(not np.isfinite(p.get(axis, float('nan'))) for p in m['corners'] for axis in ('x', 'y')) for m in corners)
+                    or not np.isfinite(calibration.get('perspectiveRatio', float('nan'))) or not 1 <= calibration['perspectiveRatio'] <= 1.4
+                    or calibration.get('pixelsPerMm', 0) < 8
+                    or any(not np.isfinite(region.get(key, float('nan'))) for key in ('left', 'top', 'right', 'bottom', 'sourceWidth', 'sourceHeight'))
+                    or not 0 <= region['left'] < region['right'] <= region['sourceWidth'] or not 0 <= region['top'] < region['bottom'] <= region['sourceHeight']):
+                raise ValueError('Quick report lacks verified protocol evidence')
+
         if not report['calibration']['profile']['printScaleVerified'] or report['calibration']['nativePixelsPerMm'] < 8:
             raise ValueError('Capture has no verified scale/resolution')
         if report['exclusions']:
@@ -184,7 +209,7 @@ def train(directory, output, seed=2026):
             if mask.any(): groups[field][value] = {'samples': len(set(subset_ids(mask))), **metrics(prediction[mask], y[mask], subset_ids(mask))}
     repeatability = {sample: float(prediction[np.array(samples) == sample].std(axis=0).mean()*100) for sample in set(samples) if samples.count(sample) > 1}
     scales, coefficients, intercepts = model
-    artifact = {'schemaVersion': 1, 'modelName': 'nonnegative-ridge-sieve-fractions', 'modelVersion': metadata['version']+'-ridge1',
+    artifact = {'schemaVersion': 1, 'captureProtocol': metadata.get('capture_protocol', 'CONTROLLED_TRAY'), 'modelName': 'nonnegative-ridge-sieve-fractions', 'modelVersion': metadata['version']+'-ridge1',
         'datasetVersion': metadata['version'], 'datasetHash': digest, 'validationStatus': 'evaluated', 'reviewedForDeployment': False,
         'featureSchema': feature_names(metadata['sieveAperturesUm']), 'scales': scales.tolist(), 'coefficients': coefficients.tolist(),
         'intercepts': intercepts.tolist(), 'sieveAperturesUm': metadata['sieveAperturesUm'], 'coverage': metadata['coverage'],

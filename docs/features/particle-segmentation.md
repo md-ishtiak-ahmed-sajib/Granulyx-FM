@@ -36,3 +36,7 @@ Persist physical measurements, ROI pixel contours, calibration transforms and ex
 ## Current and future status
 
 OpenCV stages execute on the Pixel 8 Pro. Synthetic fixtures cover known circles, clipping, light-background touching particles, perspective/rotation, blur and blank ROIs. Annotated real-particle segmentation metrics and difficult overlap cases remain open; height and lens limitations stay visible.
+
+## Quick-photo integration — T30
+
+Quick segmentation receives a masked confirmed polygon on a plain matte background; whole reference cards remain outside. ROI-border and polygon-edge particles count as clipped exclusions. Size/mass stages remain separate, with the same excessive-exclusion rejection gate. Arbitrary plates, hidden/stacked stones and patterned backgrounds remain unsupported assumptions; see [Quick photo](quick-photo.md).

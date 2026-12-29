@@ -1,0 +1,57 @@
+<resources>
+    <string name="clean_title">Storage cleaner</string>
+    <string name="clean_storage">Storage</string>
+    <string name="clean_summary">Choose temporary files and old backups to remove.</string>
+    <string name="clean_protected">Saved reports and photos will stay. The open unsaved result, laboratory data, notes, tray evidence and settings are protected.</string>
+    <string name="clean_scan">Scan</string>
+    <string name="clean_folder">Choose backup folder</string>
+    <string name="clean_change_folder">Change backup folder</string>
+    <string name="clean_forget_folder">Forget folder</string>
+    <string name="clean_folder_hint">Choose a local backup subfolder. Android may block the storage or Downloads root. Only ZIP files directly in this folder are checked.</string>
+    <string name="clean_folder_selected">Backup folder selected</string>
+    <string name="clean_old_filter">Show all backups (default: older than 30 days)</string>
+    <string name="clean_select_all">Select eligible items</string>
+    <string name="clean_clear">Clear selection</string>
+    <string name="clean_review">Review deletion</string>
+    <string name="clean_delete">Delete permanently</string>
+    <string name="clean_cancel">Cancel</string>
+    <string name="clean_stop">Stop before next item</string>
+    <string name="clean_stop_scan">Stop scan</string>
+    <string name="clean_confirmation">Delete selected items?</string>
+    <string name="clean_no_undo">Deleted files cannot be recovered through this app.</string>
+    <string name="clean_draft_warning">This unfinished result will be lost. Its unsaved photo and result will be removed.</string>
+    <string name="clean_empty">No items in this view. Scan or show all backups to review files.</string>
+    <string name="clean_ready">Nothing is selected automatically.</string>
+    <string name="clean_retry">Scan and review remaining items</string>
+    <string name="clean_outcomes">Cleanup results</string>
+    <string name="clean_temporary">Temporary files</string>
+    <string name="clean_staging">Abandoned staging</string>
+    <string name="clean_drafts">Recovered drafts</string>
+    <string name="clean_backups">Backup ZIPs</string>
+    <string name="clean_temp_hint">Unused capture and reference cache files. Saved images stay.</string>
+    <string name="clean_stage_hint">Incomplete save or restore files. Active previews stay.</string>
+    <string name="clean_draft_hint">Recovered sessions only. The currently open unsaved result stays.</string>
+    <string name="clean_backup_hint">Verified library backups. The newest copy and unknown dates stay protected.</string>
+    <string name="clean_unknown_size">Size unknown</string>
+    <string name="clean_unknown_date">Date unknown</string>
+    <string name="clean_modified">Modified: %1$s</string>
+    <plurals name="clean_selected">
+        <item quantity="one">Selected: %1$d item · %2$s known size</item>
+        <item quantity="other">Selected: %1$d items · %2$s known size</item>
+    </plurals>
+    <plurals name="clean_count">
+        <item quantity="one">%1$d item · %2$s known size</item>
+        <item quantity="other">%1$d items · %2$s known size</item>
+    </plurals>
+    <plurals name="clean_progress">
+        <item quantity="one">%1$s · %2$d of %3$d item</item>
+        <item quantity="other">%1$s · %2$d of %3$d items</item>
+    </plurals>
+    <string name="clean_checking">Checking removable files</string>
+    <string name="clean_deleting">Deleting selected items</string>
+    <string name="clean_removed_private">Removed private files: %1$s</string>
+    <string name="clean_removed_backups">Removed backup documents: %1$s</string>
+    <string name="clean_size_note">These are file sizes, not a guarantee of device free space.</string>
+    <string name="clean_show_items">Show items</string>
+    <string name="clean_hide_items">Hide items</string>
+</resources>

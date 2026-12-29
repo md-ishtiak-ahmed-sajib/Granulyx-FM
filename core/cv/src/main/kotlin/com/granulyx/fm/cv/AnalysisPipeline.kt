@@ -32,22 +32,23 @@ object CvRuntime {
     }
 }
 
-private fun matrix(values: List<Double>): Mat = Mat(3, 3, CvType.CV_64F).also { it.put(0, 0, *values.toDoubleArray()) }
-private fun values(mat: Mat): List<Double> = DoubleArray(9).also { mat.get(0, 0, it) }.toList()
-private fun project(point: Point2, h: List<Double>): Point2 {
+internal fun matrix(values: List<Double>): Mat = Mat(3, 3, CvType.CV_64F).also { it.put(0, 0, *values.toDoubleArray()) }
+internal fun values(mat: Mat): List<Double> = DoubleArray(9).also { mat.get(0, 0, it) }.toList()
+internal fun project(point: Point2, h: List<Double>): Point2 {
     val z = h[6] * point.x + h[7] * point.y + h[8]
     if (!z.isFinite() || abs(z) < 1e-12) throw AnalysisFailure(FailureCode.CALIBRATION, "Degenerate perspective transform", "Keep the full tray flat and visible.")
     return Point2((h[0] * point.x + h[1] * point.y + h[2]) / z, (h[3] * point.x + h[4] * point.y + h[5]) / z)
 }
-private fun distance(a: Point2, b: Point2) = hypot(a.x - b.x, a.y - b.y)
-private fun homography(from: List<Point2>, to: List<Point2>): Mat {
+internal fun distance(a: Point2, b: Point2) = hypot(a.x - b.x, a.y - b.y)
+internal fun homography(from: List<Point2>, to: List<Point2>): Mat {
     val a = MatOfPoint2f(*from.map { Point(it.x, it.y) }.toTypedArray())
     val b = MatOfPoint2f(*to.map { Point(it.x, it.y) }.toTypedArray())
     return try { Calib3d.findHomography(a, b, Calib3d.RANSAC, 2.0) } finally { a.release(); b.release() }
 }
 
 class ArucoCalibrationEngine : CalibrationEngine<Mat> {
-    override fun calibrate(image: Mat, profile: CalibrationProfile, nativeScale: Double): CalibrationResult {
+    override fun calibrate(image: Mat, profile: CalibrationProfile, nativeScale: Double, region: SampleRegion?): CalibrationResult {
+        if (profile.protocol == CaptureProtocol.QUICK_REFERENCE) return QuickReferenceCalibrationEngine().calibrate(image, profile, nativeScale, region)
         CvRuntime.initialize()
         if (!profile.printScaleVerified) throw AnalysisFailure(FailureCode.CALIBRATION, "Printed reference scale is not verified", "Print at 100% and measure the 100 mm bar, then confirm it in Settings.")
         val corners = ArrayList<Mat>(); val ids = Mat()
@@ -82,7 +83,7 @@ class ArucoCalibrationEngine : CalibrationEngine<Mat> {
             val boardToImage = homography(board, observed)
             val imageToBoard = boardToImage.inv()
             try {
-                val r = profile.roi
+                val r = requireNotNull(profile.roi)
                 val boardCorners = listOf(Point2(r.x, r.y), Point2(r.x+r.width, r.y), Point2(r.x+r.width, r.y+r.height), Point2(r.x, r.y+r.height))
                 if (boardCorners.map { project(it, values(boardToImage)) }.any { it.x < 0 || it.y < 0 || it.x >= image.cols() || it.y >= image.rows() }) throw AnalysisFailure(FailureCode.CALIBRATION, "Sample region falls outside the image", "Frame the entire tray.")
                 val h = values(imageToBoard)
@@ -154,6 +155,11 @@ class OpenCvParticleSegmenter(private val checkpoint: () -> Unit = {}) : Particl
                     val bounds=Imgproc.boundingRect(contour)
                     if(area<12 || points.size<3) { exclusions+=ParticleExclusion(seed.toLong(),"Below usable contour resolution",polygon,area); continue }
                     if(bounds.x<=1 || bounds.y<=1 || bounds.x+bounds.width>=mask.cols()-1 || bounds.y+bounds.height>=mask.rows()-1) { exclusions+=ParticleExclusion(seed.toLong(),"Clipped at ROI boundary",polygon,area); continue }
+                    if(calibration.samplePolygonRoiPx.isNotEmpty()) {
+                        val sampleBoundary=MatOfPoint2f(*calibration.samplePolygonRoiPx.map { Point(it.x,it.y) }.toTypedArray())
+                        val clipped=try { points.any { Imgproc.pointPolygonTest(sampleBoundary,it,true) <= 1.5 } } finally { sampleBoundary.release() }
+                        if(clipped) { exclusions+=ParticleExclusion(seed.toLong(),"Clipped at confirmed sample-area edge",polygon,area); continue }
+                    }
                     val c2=MatOfPoint2f(*points); val hullIndices=MatOfInt()
                     try {
                         Imgproc.convexHull(contour,hullIndices)
@@ -193,6 +199,7 @@ class AnalysisPipeline {
         val context=currentCoroutineContext()
         fun stage(s:AnalysisStage){context.ensureActive();onStage(s)}
         stage(AnalysisStage.DECODE)
+        if(request.configuration != DefaultCoarseConfiguration) throw AnalysisFailure(FailureCode.UNSUPPORTED,"This installed algorithm supports the fixed coarse sieve configuration only", "Use the coarse research configuration; fine aggregate and other image-analysis profiles require separate validation.")
         require(request.id.matches(Regex("[A-Za-z0-9-]+")))
         val directory=File(request.stagedDirectory); val file=File(directory,"original.jpg")
         if(!file.isFile) throw AnalysisFailure(FailureCode.IMAGE,"Captured image is missing", "Capture the specimen again.")
@@ -210,10 +217,18 @@ class AnalysisPipeline {
         try {
             Utils.bitmapToMat(oriented,image); oriented.recycle(); Imgproc.cvtColor(image,image,Imgproc.COLOR_RGBA2BGR)
             stage(AnalysisStage.CALIBRATE)
-            val calibration=ArucoCalibrationEngine().calibrate(image,request.profile,sample.toDouble())
+            if(request.profile.protocol == CaptureProtocol.QUICK_REFERENCE && !request.flatSurfaceConfirmed) throw AnalysisFailure(FailureCode.CALIBRATION,"Flat surface preparation is not confirmed", "Place both cards and separated stones on the same flat matte surface and confirm preparation.")
+            val calibration=ArucoCalibrationEngine().calibrate(image,request.profile,sample.toDouble(),request.sampleRegion)
             stage(AnalysisStage.RECTIFY)
             val h=matrix(calibration.imageToRoi)
             try { Imgproc.warpPerspective(image,roi,h,Size(calibration.roiWidth.toDouble(),calibration.roiHeight.toDouble()),Imgproc.INTER_LINEAR) } finally { h.release() }
+            if (calibration.samplePolygonRoiPx.isNotEmpty()) {
+                val keep = Mat.zeros(roi.size(), CvType.CV_8U)
+                val polygon = MatOfPoint(*calibration.samplePolygonRoiPx.map { Point(it.x,it.y) }.toTypedArray())
+                val outside = Mat()
+                try { Imgproc.fillConvexPoly(keep,polygon,Scalar(255.0)); Core.bitwise_not(keep,outside); roi.setTo(if(request.profile.background == Background.LIGHT) Scalar(240.0,240.0,240.0) else Scalar(20.0,20.0,20.0),outside) }
+                finally { keep.release(); polygon.release(); outside.release() }
+            }
             image.release()
             stage(AnalysisStage.QUALITY)
             val quality=OpenCvQualityAnalyzer().assess(roi,calibration)
@@ -240,7 +255,9 @@ class AnalysisPipeline {
                 try{for(p in physical){val contour=MatOfPoint(*p.contourRoiPx.map{Point(it.x,it.y)}.toTypedArray());try{Imgproc.drawContours(mask,listOf(contour),-1,Scalar(255.0),Imgproc.FILLED)}finally{contour.release()}};Imgcodecs.imwrite(File(directory,"accepted-mask.png").path,mask);artifacts+="accepted-mask.png"}finally{mask.release()}
             }
             context.ensureActive()
-            AnalysisResult(request.id,request.sampleId,CaptureMetadata(bounds.outWidth,bounds.outHeight,orientation,request.cameraId,request.device,request.createdAtEpochMs,sourceHash),calibration,physical,segmented.exclusions,distribution,rows,fm,ParticleDistributions.diagnostics(physical,request.configuration,request.assumptions),quality.copy(foregroundFraction=segmented.foregroundFraction,warnings=quality.warnings+listOf("${segmented.exclusions.size} contours excluded; only accepted visible coarse particles are represented.")),request.assumptions,imageFiles=artifacts)
+            val observedCapture = CaptureMetadata(bounds.outWidth,bounds.outHeight,orientation,request.cameraId,request.device,request.createdAtEpochMs,sourceHash)
+            val capture = request.originalCapture?.also { require(it.nativeWidth == bounds.outWidth && it.nativeHeight == bounds.outHeight && it.exifOrientation == orientation && it.sourceSha256 == sourceHash) { "Original photograph provenance changed" } } ?: observedCapture
+            AnalysisResult(request.id,request.sampleId,capture,calibration,physical,segmented.exclusions,distribution,rows,fm,ParticleDistributions.diagnostics(physical,request.configuration,request.assumptions),quality.copy(foregroundFraction=segmented.foregroundFraction,warnings=quality.warnings+listOf("${segmented.exclusions.size} contours excluded; only accepted visible coarse particles are represented.")),request.assumptions,imageFiles=artifacts, provenance=request.provenance, algorithmVersion=if(request.profile.protocol == CaptureProtocol.QUICK_REFERENCE) QUICK_ALGORITHM_VERSION else ALGORITHM_VERSION, flatSurfaceConfirmed=request.flatSurfaceConfirmed)
         } finally { if(!oriented.isRecycled) oriented.recycle(); image.release(); roi.release(); overlay.release() }
     }
 }

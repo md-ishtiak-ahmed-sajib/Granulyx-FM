@@ -76,7 +76,7 @@ class ArucoCalibrationInstrumentedTest {
             val result = ArucoCalibrationEngine().calibrate(image, profile, 1.0)
             assertEquals(setOf(0, 1, 2, 3), result.observations.map { it.id }.toSet())
             assertTrue(result.pixelsPerMm in 9.5..10.5)
-            assertTrue(result.heldOutErrorPx <= profile.maximumHeldOutErrorPx)
+            assertTrue(result.heldOutErrorPx!! <= profile.maximumHeldOutErrorPx)
             assertTrue(result.roiWidth > 0 && result.roiHeight > 0)
         } finally {
             image.release()
@@ -122,4 +122,37 @@ class ArucoCalibrationInstrumentedTest {
             assertTrue(report.imageFiles.all { File(directory,it).length()>0 })
         } finally { directory.deleteRecursively() }
     }
+    @Test fun referencePhotoUsesCalibratedRoiAndRecordsSource() = runBlocking {
+        val instrument = InstrumentationRegistry.getInstrumentation()
+        val directory = File(instrument.targetContext.cacheDir,"reference-fixture").apply { mkdirs() }
+        try {
+            val file = File(directory,"original.jpg")
+            instrument.context.assets.open("synthetic-dark.jpg").use { input -> file.outputStream().use { input.copyTo(it) } }
+            val reference = ReferenceMeasurement.capture(file,CalibrationProfile(printScaleVerified = true),"fixture","fixture")
+            assertTrue(File(reference.rectifiedPath).isFile)
+            assertNotNull(reference.capture.sourceSha256)
+            assertEquals(20.0,ReferenceMeasurement.length(reference.calibration,Point2(100.0,100.0),Point2(300.0,100.0)),.1)
+            try { ReferenceMeasurement.length(reference.calibration,Point2(-1.0,100.0),Point2(300.0,100.0)); fail() } catch(_: IllegalArgumentException) { }
+        } finally { directory.deleteRecursively() }
+    }
+    @Test fun liveMarkerCornersAndIndependentEvidenceDescribeActualPreview() {
+        CvRuntime.initialize(); val image = fixture(); val gray = Mat()
+        try {
+            Imgproc.cvtColor(image,gray,Imgproc.COLOR_BGR2GRAY)
+            val bytes = ByteArray(gray.rows()*gray.cols()); gray.get(0,0,bytes)
+            val live = LiveQualityAnalyzer().analyze(bytes,gray.cols(),gray.rows())
+            assertTrue(live.allMarkers); assertEquals(setOf(0,1,2,3),live.observations.map { it.id }.toSet())
+            assertTrue(live.observations.all { o -> o.corners.size == 4 && o.corners.all { it.x in 0.0..gray.cols().toDouble() && it.y in 0.0..gray.rows().toDouble() } })
+            assertTrue(live.focusReady); assertTrue(live.exposureReady)
+            val blank = LiveQualityAnalyzer().analyze(ByteArray(640*480),640,480)
+            assertFalse(blank.allMarkers); assertFalse(blank.focusReady); assertFalse(blank.exposureReady)
+        } finally { image.release(); gray.release() }
+    }
+
+    @Test fun fineCalculationConfigurationCannotEnableImageAnalysis() = runBlocking {
+        val directory = File(InstrumentationRegistry.getInstrumentation().targetContext.cacheDir,"unsupported-fixture")
+        try { AnalysisPipeline().analyze(AnalysisRequest("fixture","fixture",directory.path,"fixture","fixture",1,CalibrationProfile(printScaleVerified = true),DefaultFineConfiguration,MassAssumptions())) {}; fail() }
+        catch(e: AnalysisFailure) { assertEquals(FailureCode.UNSUPPORTED,e.code) }
+    }
+
 }

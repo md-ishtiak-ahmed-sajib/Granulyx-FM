@@ -15,10 +15,10 @@ Every image-derived value is an **estimate** for research use, and any FM value 
 ## MVP workflow
 
 1. Choose coarse aggregate and a sieve configuration.
-2. Read the controlled-tray capture instructions.
+2. Choose Controlled tray (default) or Quick photo — experimental and read its instructions.
 3. Frame the sample and DICT_4X4_50 calibration marker in CameraX.
-4. Receive live quality guidance for marker, blur, exposure, orientation, framing, overlap, and resolution.
-5. Capture a full-resolution image.
+4. Receive live marker visibility, preview focus and exposure guidance. Full-resolution geometry, blur, resolution and coverage checks run after capture.
+5. Capture a full-resolution image, or import a JPEG in quick mode; explicitly confirm its sample area.
 6. Rectify and calibrate the image in millimetres.
 7. Segment particles and inspect the detected-particle overlay.
 8. Estimate sieve-bin mass fractions using the geometric baseline and reviewed regression artifact when available.
@@ -41,11 +41,13 @@ The following IDs are the traceability anchors used by the feature specification
 | FR-08 | Save, reopen, and compare compatible auditable tests locally. | [History](features/history.md) · [T08](../TASKS.md#t08) | HIST-1–HIST-4 |
 | FR-09 | Export a versioned CSV report and later a verified PDF report. | [Export](features/export.md) · [T09](../TASKS.md#t09) | EXP-1–EXP-4 |
 | FR-10 | Validate and persist profiles, assumptions, model compatibility, and developer diagnostics. | [Settings](features/settings.md) · [T10](../TASKS.md#t10) | SET-1–SET-4 |
+| FR-11 | Provide short offline Help and a seven-step safe demo tour with optional first-use invitation, manual replay, and preserved underlying work. | [Help and tour](features/help-and-tour.md) · [T15](../TASKS.md#t15) | HELP-1–HELP-4 |
 | NFR-01 | Remain offline, auditable, deterministic at domain boundaries, and fail closed for unreliable captures. | [Rules](RULES.md) · [T03](../TASKS.md#t03) · [T08](../TASKS.md#t08) · [T12](../TASKS.md#t12) | Rule/build/test review and cross-feature checks |
 
 ### User stories
 
 - As a student, I want capture instructions and visible quality checks so I can collect a repeatable research image.
+- As a new user, I want short instructions and tappable examples so I can learn the workflow before taking a real photo.
 - As an engineer, I want a calibrated mass-based gradation table and FM estimate with method/version/confidence so I can judge whether further physical testing is needed.
 - As a laboratory researcher, I want saved provenance and exportable records so an image can be compared with its physical sieve result.
 - As a maintainer, I want explicit stage interfaces and rules so segmentation/model changes do not silently alter the FM calculation.
@@ -57,6 +59,8 @@ The following IDs are the traceability anchors used by the feature specification
 - Store source image path, device, dimensions, marker calibration, quality diagnostics, algorithm/model versions, material, timestamp, particles, sieve results, confidence, and disclaimer state.
 - Explain every rejected capture with the failed check and a concrete recapture instruction.
 - Calculate FM only from cumulative retained mass on sieves explicitly marked as included in the selected configuration.
+- Offer How to use and Start tour on Home and Help and tour in Settings. Keep examples separate from scientific reports and preserve underlying drafts when the full-screen guide closes. See [plain-English instructions](user-guide.md).
+- Offer separate Settings/Capture guides highlighting real controls. Optional reading never saves, exports, confirms print measurements, asks permission or captures. Deliberate actions use normal handlers/gates; retain drafts and the single real preview. [T17](../TASKS.md#t17) and the [contextual matrix](screen-tour-verification.md) extend FR-01/FR-10/FR-11 without changing the 44 acceptance IDs.
 
 ### Non-functional
 
@@ -93,5 +97,39 @@ No physical marker/tray dimensions, supported coarse sieve profile, or numerical
 - [Camera](features/camera.md) · [Calibration](features/calibration.md) · [Image analysis](features/image-analysis.md)
 - [Particle segmentation](features/particle-segmentation.md) · [Gradation](features/gradation.md) · [FM calculation](features/fm-calculation.md)
 - [Results](features/results.md) · [History](features/history.md) · [Export](features/export.md) · [Settings](features/settings.md)
+- [Quick photo](features/quick-photo.md) · [Storage cleaner](features/storage-cleaner.md)
+- [Help and interactive tour](features/help-and-tour.md) · [User guide](user-guide.md)
+- [Laboratory comparison](features/laboratory-comparison.md) · [Draft recovery](features/draft-recovery.md) · [Sample manager](features/sample-manager.md)
+- [Capture checklist](features/capture-checklist.md) · [Particle inspector](features/particle-inspector.md) · [Repeatability](features/repeatability.md)
+- [Backup/restore](features/backup-restore.md) · [Tray verification](features/tray-verification.md) · [Projects/notes](features/projects-notes.md) · [Reanalysis](features/reanalysis.md)
 
 Related technical documents: [Architecture](ARCHITECTURE.md), [Rules](RULES.md), [Algorithm](ALGORITHM.md), [Validation](VALIDATION.md), [Dataset](DATASET.md), [Phases](PHASES.md), and [Memory](MEMORY.md).
+
+
+## Premium research workflow
+
+Four labeled destinations: Home dashboard, Capture setup, History, Settings. New analysis leads to sample preparation. Results use Summary/Gradation/Particles/Details. Saved detail cannot overwrite an active unsaved specimen; replacement uses Save/Discard/Cancel. Appearance supports system/light/dark and reduced motion/transparency without editing scientific profiles. [T16](../TASKS.md#t16) owns the redesign; [UI verification](ui-verification.md) adds checks alongside the existing 44 feature acceptance IDs. The [clickable preview](../design/premium-preview.html) contains demo values only.
+
+## Features 1–10 requirements
+
+The [roadmap](FEATURE_ROADMAP.md#feature-and-task-index) maps laboratory comparison, draft recovery, sample management, capture checklist, particle inspection, repeatability, backup, tray verification, projects/notes and reanalysis to T18–T27 and forty acceptance checks. Scope remains coarse-only, offline and research-only. Captured labels lock; source/capture/run identities remain distinct. No feature implies laboratory-equivalent mass or FM.
+
+
+The ten new paths are implemented. The feature specifications link their automated evidence and remaining physical/manual checks through the [research verification matrix](research-features-verification.md). The documentation index contains 84 acceptance IDs; physical/laboratory claims still require independent evidence.
+
+## Storage cleaner requirements
+
+[T28](../TASKS.md#t28) adds [selectable storage cleanup](features/storage-cleaner.md): explicit consent for private temporary/staging files, recovered drafts and verified backups from a chosen folder. Nothing is selected automatically. Protect all saved research data, the open unsaved result, newest backup ties and unknown dates. Default backup age is over 30 days. No scheduled deletion or trash. [CLEAN-1–CLEAN-4](features/storage-cleaner.md#validation) extend the feature index to 88 IDs.
+
+## UI stability requirements
+
+[T29](../TASKS.md#t29) repairs Capture sample-control overlap and tab switching. Project text, sample actions and repeated-photo explanation must not overlap. Main tabs switch immediately and preserve drafts, search, scroll, inspection and independent unsaved/saved results. Selected-tab taps are no-ops; a late report-read request cannot override a newer tab choice. [UI verification](ui-verification.md#ui-stability-repair--t29) provides presentation checks alongside the unchanged 88 feature IDs.
+
+
+## Quick-photo research extension
+
+The current index has 23 feature specifications and 92 acceptance IDs, plus eleven contextual checks. FR-30 adds an experimental easier coarse workflow alongside the default controlled tray: two verified small references, plain flat matte preparation, camera/JPEG import and explicit sample-area confirmation. Quick output is geometric visible-coarse gradation, with unknown pan and unavailable FM. Traceability: [feature](features/quick-photo.md), [T30](../TASKS.md#t30), QUICK-1–QUICK-4. Accuracy requires separate paired physical sieve validation.
+
+## Current visual direction — T31
+
+Apply the 2026-10-10 reference-inspired lemon/black/mint/lavender design to Home, Capture, History, Settings and their existing research, storage and teaching screens. Improve visual hierarchy without changing supported specimen coverage, protocols or claims. Both themes, reduced motion/transparency, readable scientific values and preservation of unfinished work remain required. [Design](DESIGN.md#yellow-refresh--t31), [task](../TASKS.md#t31).

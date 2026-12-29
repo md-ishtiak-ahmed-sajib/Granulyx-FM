@@ -6,7 +6,7 @@ import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.sqrt
 
-interface CalibrationEngine<T> { fun calibrate(image: T, profile: CalibrationProfile, nativeScale: Double): CalibrationResult }
+interface CalibrationEngine<T> { fun calibrate(image: T, profile: CalibrationProfile, nativeScale: Double, region: SampleRegion? = null): CalibrationResult }
 interface ImageQualityAnalyzer<T> { fun assess(image: T, calibration: CalibrationResult): QualityEvidence }
 interface ParticleSegmenter<T> { fun segment(image: T, calibration: CalibrationResult): SegmentationResult }
 data class SegmentationResult(val particles: List<PixelParticleMeasurement>, val exclusions: List<ParticleExclusion>, val foregroundFraction: Double)
@@ -18,7 +18,7 @@ interface AnalysisRepository {
     suspend fun get(id: String): StoredAnalysis?
     fun observeHistory(): Flow<List<AnalysisSummary>>
 }
-interface DistributionPredictor { fun predict(features: List<Double>, configuration: SieveConfiguration, coverage: Coverage): MassDistribution }
+interface DistributionPredictor { fun predict(features: List<Double>, configuration: SieveConfiguration, coverage: Coverage, protocol: CaptureProtocol = CaptureProtocol.CONTROLLED_TRAY): MassDistribution }
 
 object PhysicalMeasurements {
     fun convert(pixel: PixelParticleMeasurement, pixelsPerMm: Double): ParticleMeasurement {
@@ -134,9 +134,10 @@ class RegressionPredictor(private val artifact: RegressionArtifact) : Distributi
         require(artifact.coefficients.size == artifact.sieveAperturesUm.size + 1 && artifact.intercepts.size == artifact.coefficients.size)
         require(artifact.coefficients.all { row -> row.size == artifact.scales.size && row.all { it.isFinite() && it >= 0 } } && artifact.intercepts.all { it.isFinite() && it >= 0 })
     }
-    override fun predict(features: List<Double>, configuration: SieveConfiguration, coverage: Coverage): MassDistribution {
+    override fun predict(features: List<Double>, configuration: SieveConfiguration, coverage: Coverage, protocol: CaptureProtocol): MassDistribution {
         require(configuration.sieves.map { it.apertureUm } == artifact.sieveAperturesUm && artifact.featureSchema == ParticleDistributions.featureNames(configuration)) { "Model sieve or feature schema mismatch" }
         require(features.size == artifact.scales.size && features.all { it.isFinite() && it >= 0 })
+        require(protocol == artifact.captureProtocol) { "Model capture protocol mismatch" }
         require(coverage == artifact.coverage) { "Model scope mismatch" }
         val raw = artifact.coefficients.mapIndexed { index, row -> artifact.intercepts[index] + row.indices.sumOf { row[it] * features[it] / artifact.scales[it] } }
         val sum = raw.sum(); require(sum.isFinite() && sum > 0) { "Model predicts no mass" }
@@ -152,13 +153,14 @@ object ReportExporter {
         return "\"" + safe.replace("\"", "\"\"") + "\""
     }
     fun csv(report: AnalysisResult): String {
-        val header = "schema,id,sample_id,created_at_epoch_ms,algorithm,model,dataset,calibration_profile,coverage,method,scope,research_status,sieve_mm,mass_kg,percent_retained,cumulative_retained_percent,percent_passing,fm,fm_unavailable_reason"
+        val header = "schema,id,sample_id,created_at_epoch_ms,algorithm,model,dataset,calibration_profile,coverage,method,scope,research_status,sieve_mm,mass_kg,percent_retained,cumulative_retained_percent,percent_passing,fm,fm_unavailable_reason,physical_sample_uuid,project_id,source_capture_id,parent_run_id,processed_at_epoch_ms,processing_device,verification_id,source,operator,lighting,preparation,notes,capture_protocol,profile_version,reference_dimension_error,region_left_px,region_top_px,region_right_px,region_bottom_px,acquisition_source,acquisition_time_known,flat_surface_confirmed,source_sha256,native_width_px,native_height_px,exif_orientation,region_source_width_px,region_source_height_px"
         return header + "\r\n" + report.sieves.joinToString("\r\n") { row ->
-            listOf(report.schemaVersion.toString(), text(report.id), text(report.sampleId), report.capture.createdAtEpochMs.toString(),
+            listOf(report.schemaVersion.toString(), text(report.id), text(report.sampleId), if(report.capture.acquisitionTimeKnown) report.capture.createdAtEpochMs.toString() else "",
                 text(report.algorithmVersion), text(report.model?.version ?: "untrained-geometric"), text(report.model?.datasetVersion ?: ""), text(report.calibration.profile.id),
                 text(report.distribution.coverage.name), text(report.distribution.method.name), text(report.distribution.scopeLabel), text(report.researchStatus),
                 row.apertureUm?.let { (it / 1000.0).toString() } ?: "pan", row.estimatedMassKg?.toString() ?: "", row.percentRetained?.toString() ?: "",
-                row.cumulativePercentRetained?.toString() ?: "", row.percentPassing?.toString() ?: "", report.fm.fm?.toString() ?: "", text(report.fm.unavailableReason ?: "")).joinToString(",")
+                row.cumulativePercentRetained?.toString() ?: "", row.percentPassing?.toString() ?: "", report.fm.fm?.toString() ?: "", text(report.fm.unavailableReason ?: ""),
+                text(report.provenance?.sampleUuid ?: ""),text(report.provenance?.projectId ?: ""),text(report.provenance?.captureId ?: ""),text(report.provenance?.parentRunId ?: ""),report.provenance?.processedAtEpochMs?.toString() ?: "",text(report.provenance?.processingDevice ?: ""),text(report.provenance?.verificationId ?: ""),text(report.provenance?.notes?.source ?: ""),text(report.provenance?.notes?.operator ?: ""),text(report.provenance?.notes?.lighting ?: ""),text(report.provenance?.notes?.preparation ?: ""),text(report.provenance?.notes?.text ?: ""),text(report.calibration.profile.protocol.name),report.calibration.profile.version.toString(),report.calibration.referenceDimensionError?.toString() ?: "",report.calibration.sampleRegion?.left?.toString() ?: "",report.calibration.sampleRegion?.top?.toString() ?: "",report.calibration.sampleRegion?.right?.toString() ?: "",report.calibration.sampleRegion?.bottom?.toString() ?: "",text(report.capture.acquisitionSource.name),report.capture.acquisitionTimeKnown.toString(),report.flatSurfaceConfirmed.toString(),text(report.capture.sourceSha256 ?: ""),report.capture.nativeWidth.toString(),report.capture.nativeHeight.toString(),report.capture.exifOrientation.toString(),report.calibration.sampleRegion?.sourceWidth?.toString() ?: "",report.calibration.sampleRegion?.sourceHeight?.toString() ?: "").joinToString(",")
         } + "\r\n"
     }
 }

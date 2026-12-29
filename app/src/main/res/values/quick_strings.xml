@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="quick_method_title">Capture method</string>
+    <string name="quick_controlled">Controlled tray</string>
+    <string name="quick_experimental">Quick photo — experimental</string>
+    <string name="quick_setup_description">Use two verified 30 mm markers, IDs 10 and 11, on opposite sides of the stones.</string>
+    <string name="quick_flat_confirm">Both cards and separated stones are on the same plain, flat, matte surface.</string>
+    <string name="quick_import">Import JPEG photo</string>
+    <string name="quick_review_title">Check the sample area</string>
+    <string name="quick_review_help">Include every stone you want to measure. Keep both marker cards and the plate rim outside the box. Drag a corner or use the sliders.</string>
+    <string name="quick_diagram_description">Original photo with an adjustable sample-area rectangle. Use the labeled sliders to move its four edges.</string>
+    <string name="quick_edge_left">Left edge</string>
+    <string name="quick_edge_top">Top edge</string>
+    <string name="quick_edge_right">Right edge</string>
+    <string name="quick_edge_bottom">Bottom edge</string>
+    <string name="quick_analyze">Confirm area and analyze</string>
+    <string name="quick_resume">Resume photo review</string>
+    <string name="quick_discard">Discard unfinished photo</string>
+    <string name="quick_discard_body">This unfinished photo will be lost. Saved reports and photos will stay.</string>
+    <string name="quick_cancel">Cancel</string>
+    <string name="quick_loading">Loading photo…</string>
+    <string name="quick_unavailable">Photo is unavailable. Resume recovery or discard it and recapture.</string>
+    <string name="quick_limits">Quick photos have less controlled geometry. Mass is estimated. Fine material and pan are unknown. FM is unavailable.</string>
+    <string name="quick_background">Quick photo: dark background (off = light)</string>
+    <string name="quick_export_cards">Export saved reference cards PDF</string>
+    <string name="quick_wizard_title">Measure your quick references</string>
+    <string name="quick_reference_id">Physical reference-set ID</string>
+    <string name="quick_reference_future">Use the controlled tray for the optional reference-object photo check. Quick references have their own two-card dimension checks.</string>
+    <string name="quick_label">Quick photo · geometric research estimate</string>
+    <string name="quick_dimension_error">Reference-dimension disagreement: %1$s%%. This is a quality gate, not an accuracy guarantee.</string>
+    <string name="quick_unknown_acquisition">Imported photo: acquisition time and device are unknown. Processing provenance is recorded separately.</string>
+    <string name="quick_guide_background">Choose a plain matte background that contrasts with the stones. Save changes deliberately.</string>
+    <string name="quick_guide_export" formatted="false">Export the two marker cards. Print at 100%. Measure the 100 mm bar and both markers. This guide does not export automatically.</string>
+    <string name="quick_guide_verify">Record ruler readings for your reference set. Measure both axes of markers 10 and 11. Confirm only what you measured.</string>
+    <string name="quick_guide_status">Quick photo needs both verified marker cards and your flat-surface confirmation. A plate rim is not a flat measuring surface.</string>
+    <string name="quick_guide_placement">Use dry coarse stones with gaps. Place both marker cards on opposite sides, on the same plain flat surface. Confirm preparation yourself.</string>
+    <string name="quick_guide_frame">Include markers 10 and 11 and all stones. Hold the phone parallel. You will confirm the sample area after capture.</string>
+    <string name="quick_guide_capture">An enabled capture button takes a real photo. Next or Finish takes no photo. After capture, confirm the sample area before analysis.</string>
+    <string name="quick_cross_method">Different capture methods. Curves are shown for viewing only. Numerical errors and repeatability are unavailable.</string>
+    <string name="quick_camera_title">Frame the stones and cards</string>
+    <string name="quick_capture_review">Capture and review area</string>
+    <string name="quick_two_marker_scale">Two marker cards verified · %1$s pixels/mm</string>
+</resources>

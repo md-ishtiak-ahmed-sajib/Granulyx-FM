@@ -14,7 +14,7 @@ Establish physical scale and a rectified tray ROI before measuring particles. Th
 
 ## Interfaces and ownership
 
-`CalibrationEngine<T>.calibrate(image, profile, nativeScale): CalibrationResult` accepts an explicit versioned physical profile. `ArucoCalibrationEngine` implements it for OpenCV `Mat`. The immutable result records subpixel marker corners, board/ROI homographies, processing/native pixels/mm, dimensions, held-out error and limitations. Typed exceptions prevent an invalid result from reaching physical conversion.
+`CalibrationEngine<T>.calibrate(image, profile, nativeScale, region): CalibrationResult` accepts an explicit versioned physical profile and optional native-source sample region. `ArucoCalibrationEngine` implements it for OpenCV `Mat` and selects the protocol strategy. The immutable result records subpixel marker corners, plane/ROI homographies, processing/native pixels/mm, dimensions, protocol-specific diagnostics and limitations. Typed exceptions prevent an invalid result from reaching physical conversion.
 
 The CV layer detects markers and rectifies pixels. The domain receives only calibrated physical features. Validate geometry using independent reference points/known lengths; fitting a homography to the same four corners is not an independent error check. Describe lens distortion and out-of-plane particle-height effects as limitations unless corrected and validated.
 
@@ -36,3 +36,7 @@ Store the actual profile/version, dimensions, marker identity, scale, transforms
 ## Current and future status
 
 Implemented and executed on the Pixel 8 Pro with synthetic scale, homography and rotation fixtures. The profile stays invalid until the user verifies the printed 100 mm scale and marker size. Printed-tray and physical reference accuracy remain open; see [evidence](../MEMORY.md).
+
+## Quick-photo integration — T30
+
+`CalibrationEngine.calibrate(image, profile, nativeScale, region)` selects the unchanged controlled board or the quick two-reference strategy. Quick dimensions are checked independently in both directions; held-out board error is null rather than invented. The confirmed native-source region becomes a polygon in rectified coordinates; the entire 40 mm reference cards, including margins, must remain outside it. Versioned 2%/8 pixels/mm/1.4 gates are provisional. See [Quick photo](quick-photo.md).

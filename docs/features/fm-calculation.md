@@ -38,3 +38,7 @@ Store calculation version, full sieve configuration and FM flags, original fract
 ## Current and future status
 
 The pure Kotlin calculator validates finite distributions, sieve/pan identity, monotonic cumulative retained percentages, FM flags and complete coverage. Domain tests pass. Default coarse flags and visible-only coverage intentionally return an unavailable FM reason; valid arithmetic does not validate image-derived mass.
+
+## Quick-photo integration — T30
+
+Quick photo does not supply missing sieve fractions. Its initial coarse configuration disables FM, and coverage remains VISIBLE_COARSE_ONLY with unknown pan. The pure FM engine and fine calculation fixtures are unchanged. See [Quick photo](quick-photo.md).

@@ -57,3 +57,18 @@ Apply the non-negotiable rules in [AGENTS.md](../AGENTS.md): calibrate before ph
 - Do not log raw samples or enable automatic debug exports by default. Missing files and partial saves must be recoverable.
 - Update [Memory](MEMORY.md) after implementation turns that change project state, [Tasks](../TASKS.md) for actionable progress, and [Phases](PHASES.md) only when exit criteria are met.
 - Never mark a feature complete because a class, screen, or dependency exists. Describe implementation evidence and verification separately.
+
+## Research-library data rules
+
+[Roadmap](FEATURE_ROADMAP.md). Never infer a physical-sample match from an old display label alone. Never count reanalysis as repeatability. Preserve acquisition metadata separately from processing metadata. Lab pan must be supplied, and unknown image pan is never zero. Backup conflicts cannot overwrite existing immutable data; importing a profile never silently activates it. Provisional print readiness is not laboratory validation.
+
+## Cleanup rules
+
+Only explicit selected-item confirmation authorizes cleaner deletion. Never clear the entire cache/files/database tree or saved report artifacts. Reject symlinks/escapes, recheck references and fingerprints, and serialize destructive cleanup against active storage work. Do not delete newest verified backup ties or unknown-date archives. Do not resume deletion automatically after interruption. SAF access is limited to the selected folder; invalid/read-only/unavailable backups remain protected. No measurement/provenance change is allowed.
+
+Validate the AtomicFile journal base, `.new` and `.bak` paths before reading or writing. Failure to record consent stops before removal. If a removal happened but its outcome could not be committed, report it as unconfirmed/UNKNOWN with no claimed byte total; require a fresh scan and confirmation for remaining work. Storage-exhaustion and reboot probes must use the owned emulator and test-owned fixtures, never fill or reboot the user's phone.
+
+
+## Quick-reference rules
+
+Never use a plate rim/diameter, an unverified print or processing metadata as a substitute for valid marker calibration/acquisition provenance. Quick and tray profiles remain distinct. Reference-dimension checks are input diagnostics, not statistical confidence or guaranteed particle accuracy. Keep unknown fines/pan unknown and FM unavailable. Preserve originals and legacy payloads; use protocol-compatible comparisons/artifacts. [Decisions](DECISIONS.md#quick-photo-protocol-and-compatibility--2026-10-09).

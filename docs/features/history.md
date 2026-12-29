@@ -34,3 +34,20 @@ Implement atomic database writes and coordinated file publication/cleanup. Prese
 ## Current and future status
 
 Pixel 8 Pro instrumented tests cover full round trips, idempotence, missing files, rejected partial saves, orphan recovery and legacy migration. Workflow tests reopen saved reports and compare compatible configurations. Wider storage interruption and lifecycle stress testing remain release work.
+
+
+### Navigation safety
+
+History is a main destination with sample-ID search. Opening saved detail preserves active unsaved result/staging; returning restores search/scroll. Comparison retains scientific compatibility checks and solid/circle versus dashed/square legends. See [T16](../../TASKS.md#t16).
+
+T29 preserves tab back stacks, search/scroll and independent saved detail. Project relationships are indexed per changed snapshot; filtered rows are remembered by their inputs. Main-tab switches are immediate and selected-tab taps do not reset a flow.
+
+Report-date formatting uses a bounded locale/timezone-aware display cache. Benchmark histories contain 500 transient summaries and never enter Room. Final Pixel/API 29 suites cover search/detail/draft preservation; matched timing conditions and their limits are in [UI verification](../ui-verification.md#completed-follow-up--2026-10-09).
+
+## Quick-photo integration — T30
+
+Quick reports reopen through the same saved-detail workflow. Compatible numerical comparisons/repeatability require matching protocol/profile and scientific assumptions. Cross-method reports with matching sieve configurations may be viewed together with an explicit conditions warning; this creates no numerical error or repeatability claim. See [Quick photo](quick-photo.md).
+
+### Presentation refresh — T31
+
+Use the current [lemon/black/mint/lavender design](../DESIGN.md#yellow-refresh--t31) and shared action/status/evidence components. Preserve existing inputs, handlers, scientific status, saved provenance, guide targets and acceptance IDs. [Executed UI evidence](../ui-verification.md#yellow-refresh--t31) records verification separately from laboratory validation.

@@ -1,10 +1,14 @@
 # Camera
 
+T17 adds a permanent Capture guide on setup and camera, with an optional first-visit setup offer. Four setup steps explain sample identity, tray verification, placement and prerequisites. Five camera steps explain access, framing, real tap focus, actual live messages and capture. Finish takes no photo. Deliberate enabled Continue carries the guide into camera; enabled Capture closes it and invokes the normal workflow. A single real PreviewView remains bound. Missing permission/targets and disabled gates leave Next/Finish available without bypassing checks. See [user guide](../user-guide.md#capture-guide) and [contextual verification](../screen-tour-verification.md).
+
 Requirement: FR-01 in [PRD](../PRD.md). Work: [T01](../../TASKS.md#t01). Related: [Calibration](calibration.md), [Image analysis](image-analysis.md), [Design](../DESIGN.md).
 
 ## Purpose and user flow
 
 Capture a full-resolution photograph of dry, separated coarse aggregate and the calibration marker on a contrasting matte tray. The user selects a supported material/configuration, follows placement guidance, grants camera permission, frames the ROI, responds to quality feedback, captures, and reviews any post-capture rejection.
+
+The Capture tab opens setup for the physical sample ID, selected tray and print verification. Continue opens a focused camera screen with primary navigation hidden. Camera Back returns to setup. A single rounded preview displays tap-to-focus feedback; guidance lists only actual live checks. See [premium UI verification](../ui-verification.md).
 
 ## Inputs and outputs
 
@@ -36,3 +40,15 @@ Save original pixels and acquisition metadata before analysis; retain the relati
 ## Current and future status
 
 Pixel 8 Pro tests execute native CameraX JPEG capture twice, including a rebind after activity recreation. Fixture workflow tests cover cancellation and stale callbacks. Preview guidance and full-image calibration are implemented. Printed-tray capture, orientation variations, permission-denial/background recovery and wider device coverage remain open; macro/tiled fine aggregate is deferred.
+
+T29 follow-up tests verify sample-control bounds, rapid tab changes, actual landscape and 200% text, guide/keyboard placement and one preview across focus/recreation. Native API 29 permission denial is tested separately. The displayed checks and capture gates remain scientific workflow requirements; larger-font navigation does not enable an unavailable capture button.
+
+T29 keeps one preview composed while guidance scrolls and Capture remains reachable on short screens. Project, sample buttons and repeated-photo explanation have separate vertical bounds; wrapping buttons retain 48 dp touch targets.
+
+## Quick-photo integration — T30
+
+Capture retains the controlled four-marker default and adds Quick photo — experimental. Quick camera guidance checks IDs 10/11, with the same single CameraX preview, focus/exposure controls and permission lifecycle. JPEG import uses OpenDocument and a bounded, durable copy. Acquisition source is explicit; imported device/time stay unknown. Both paths stop at area review before quick inference. Flat preparation and measured print evidence cannot be bypassed. See [Quick photo](quick-photo.md).
+
+### Presentation refresh — T31
+
+Use the current [lemon/black/mint/lavender design](../DESIGN.md#yellow-refresh--t31) and shared action/status/evidence components. Preserve existing inputs, handlers, scientific status, saved provenance, guide targets and acceptance IDs. [Executed UI evidence](../ui-verification.md#yellow-refresh--t31) records verification separately from laboratory validation.

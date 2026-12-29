@@ -18,6 +18,7 @@ class CameraCaptureInstrumentedTest {
     @get:Rule val permission = GrantPermissionRule.grant(Manifest.permission.CAMERA)
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
     @Test fun realCameraSavesReadableNativeJpegAndRebindsAfterRecreation() {
+        Assume.assumeFalse("This fixture requires a physical high-resolution camera; emulator preview/focus are covered separately", android.os.Build.HARDWARE in setOf("ranchu", "goldfish"))
         var provider = ProcessCameraProvider.getInstance(compose.activity).get(20,TimeUnit.SECONDS)
         repeat(2) { iteration ->
             val capture = ImageCapture.Builder().setCaptureMode(ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY)

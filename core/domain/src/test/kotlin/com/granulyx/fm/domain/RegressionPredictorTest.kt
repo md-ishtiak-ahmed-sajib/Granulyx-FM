@@ -32,6 +32,9 @@ class RegressionPredictorTest {
     }
     @Test fun refusesScopeAndInputMismatch() {
         val p=RegressionPredictor(artifact())
+        assertFailsWith<IllegalArgumentException>{p.predict(List(17){1.0},DefaultCoarseConfiguration,Coverage.VISIBLE_COARSE_ONLY,CaptureProtocol.QUICK_REFERENCE)}
+        val quick=RegressionPredictor(artifact().copy(captureProtocol=CaptureProtocol.QUICK_REFERENCE))
+        assertEquals(5,quick.predict(List(17){1.0},DefaultCoarseConfiguration,Coverage.VISIBLE_COARSE_ONLY,CaptureProtocol.QUICK_REFERENCE).bins.size)
         assertFailsWith<IllegalArgumentException>{p.predict(List(17){1.0},DefaultCoarseConfiguration,Coverage.COMPLETE)}
         assertFailsWith<IllegalArgumentException>{p.predict(List(17){Double.NaN},DefaultCoarseConfiguration,Coverage.VISIBLE_COARSE_ONLY)}
     }

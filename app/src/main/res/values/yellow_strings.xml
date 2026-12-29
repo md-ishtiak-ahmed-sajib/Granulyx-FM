@@ -1,0 +1,14 @@
+<resources>
+    <string name="yellow_excluded">Excluded contours</string>
+    <string name="yellow_mass_method">Mass method</string>
+    <string name="yellow_geometric">Geometric research estimate</string>
+    <string name="yellow_regression">Regression mass estimate</string>
+    <string name="yellow_model">Model</string>
+    <string name="yellow_scope">Specimen coverage</string>
+    <string name="yellow_confidence">Confidence</string>
+    <string name="yellow_calibration">Calibration</string>
+    <string name="yellow_current_stage">Current stage</string>
+    <string name="yellow_capture_ready">Ruler measurements recorded for the selected references.</string>
+    <string name="yellow_capture_blocked">Print verification needed. Record the scale and marker edges in Settings.</string>
+    <string name="yellow_readiness">Reference readiness</string>
+</resources>

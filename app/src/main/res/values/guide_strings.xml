@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_help">How to use</string>
+    <string name="guide_start">Start tour</string>
+    <string name="guide_settings">Help and tour</string>
+    <string name="guide_offer_title">New here? Try a short tour.</string>
+    <string name="guide_offer_body">Explore the whole app with safe examples. No photo or report is saved.</string>
+    <string name="guide_skip">Skip</string>
+    <string name="guide_close">Close help</string>
+    <string name="guide_demo">Demo — example only</string>
+    <string name="guide_demo_note">Try any example, or tap Next. Real photos must still pass the measurement checks.</string>
+    <string name="guide_no_side_effects">Demo actions stay here. They do not use the camera, save a real report, or export a file.</string>
+    <string name="guide_preference_failed">The tour reminder could not be saved. Help and the tour still work.</string>
+    <string name="guide_research">Results are research estimates. Check them with physical sieve testing.</string>
+    <string name="guide_scope">This version supports coarse stones about 4.75–20 mm.</string>
+    <string name="guide_fm">FM is unavailable in the current coarse capture mode.</string>
+    <string name="guide_accuracy">A clear photo does not guarantee an accurate mass estimate.</string>
+    <string name="guide_step">Step %1$d of %2$d</string>
+    <string name="guide_chapters">Choose a chapter</string>
+    <string name="guide_hide_chapters">Hide chapters</string>
+    <string name="guide_chapter_label">%1$d. %2$s</string>
+    <string name="guide_back">Back</string>
+    <string name="guide_next">Next</string>
+    <string name="guide_finish">Finish</string>
+    <string name="guide_skip_tour">Skip tour</string>
+    <string name="guide_expanded">Expanded</string>
+    <string name="guide_collapsed">Collapsed</string>
+    <string name="help_quick">Quick start</string>
+    <string name="help_capture">How to capture a photo</string>
+    <string name="help_better">How to get better results</string>
+    <string name="help_avoid">What to avoid</string>
+    <string name="help_result">Understand your result</string>
+    <string name="help_save">Save, compare, and export</string>
+    <string name="help_features">Features</string>
+    <string name="help_limits">Limits of this app</string>
+    <string name="help_words">Common problems and words</string>
+    <string-array name="help_quick_bullets">
+        <item>Choose Controlled tray or Quick photo in Capture. Export its references in Settings. Print at 100% and measure them.</item>
+        <item>Choose a sample ID in Capture. Use Another photo for the same stones.</item>
+        <item>Show all four tray markers, or both quick markers 10 and 11. Quick photo also supports JPEG import and area review.</item>
+        <item>Check the table, chart, outlines, and warnings.</item>
+        <item>Save the result. Reopen, compare, or export it from History.</item>
+    </string-array>
+    <string-array name="help_capture_bullets">
+        <item>Record the 100 mm scale and both axes of every marker in the verification wizard.</item>
+        <item>Choose New sample or Another photo in Capture. Use coarse stones about 4.75–20 mm.</item>
+        <item>Place dry stones inside the sample area. Leave a gap between stones.</item>
+        <item>Keep every required marker in view. Keep quick cards flat on opposite sides of the stones.</item>
+        <item>Hold the phone flat above the tray. Tap the stones to focus.</item>
+        <item>Hold still and tap Capture. Follow any recapture message.</item>
+    </string-array>
+    <string-array name="help_better_bullets">
+        <item>Use even, soft light across the whole tray.</item>
+        <item>Choose a matte background that contrasts with your stones. Save that choice in Settings.</item>
+        <item>Use one layer of dry stones. Leave clear gaps.</item>
+        <item>Clean the camera lens. Hold the phone steady.</item>
+        <item>Check the particle outlines and exclusions before saving.</item>
+        <item>@string/guide_accuracy</item>
+    </string-array>
+    <string-array name="help_avoid_bullets">
+        <item>Avoid touching or stacked stones.</item>
+        <item>Avoid wet stones and shiny surfaces.</item>
+        <item>Avoid glare and strong shadows.</item>
+        <item>Do not cover or crop any marker.</item>
+        <item>Do not let stones cross the sample-area edge.</item>
+        <item>Do not treat the photo result as a physical sieve test.</item>
+    </string-array>
+    <string-array name="help_result_bullets">
+        <item>The table shows estimated mass retained on each sieve and cumulative percentages.</item>
+        <item>The chart shows estimated percent passing. Read the exact values in the table.</item>
+        <item>Green outlines show accepted particles. Red outlines show exclusions.</item>
+        <item>Read calibration, quality evidence, exclusions, and mass assumptions. Confidence is not a proven accuracy score.</item>
+        <item>@string/guide_fm</item>
+        <item>@string/guide_research</item>
+    </string-array>
+    <string-array name="help_save_bullets">
+        <item>Save the result before exporting. Images and settings stay with that report.</item>
+        <item>Open saved reports in History. Select two compatible reports to compare.</item>
+        <item>CSV is a table for spreadsheets. PDF is a readable report.</item>
+        <item>JSON contains full research details. ZIP includes the report and images.</item>
+        <item>Real export opens a file picker. Choose where to save the file.</item>
+    </string-array>
+    <string-array name="help_features_bullets">
+        <item>Camera guidance, ruler verification, calibration and coarse gradation.</item>
+        <item>Projects, physical samples and editable notes.</item>
+        <item>Recovered drafts and zoomable particle inspection.</item>
+        <item>Laboratory comparison, repeatability and saved-photo reanalysis.</item>
+        <item>Offline History, reports and saved-library backup with safe restore.</item>
+        <item>CSV, PDF, JSON and ZIP exports; Help and separate screen guides.</item>
+    </string-array>
+    <string-array name="help_limits_bullets">
+        <item>@string/guide_scope</item>
+        <item>Mass is estimated from shape, density, and thickness assumptions. Laboratory calibration is pending.</item>
+        <item>Fine material below the supported range is unknown. Unknown does not mean zero.</item>
+        <item>Flat-tray calibration cannot fully correct stone height or lens distortion.</item>
+        <item>The report describes the photographed stones. It does not represent the whole bulk sample.</item>
+        <item>@string/guide_research</item>
+    </string-array>
+    <string-array name="help_words_bullets">
+        <item>Capture disabled? Choose a sample, record ruler readings in the tray wizard, and resume or discard any recovered draft.</item>
+        <item>Missing markers or blur? Show all required markers, improve the light, tap to focus, and hold still.</item>
+        <item>No FM? This coarse photo does not cover a full FM series. Compare blocked? Use reports with compatible settings and coverage.</item>
+        <item>Sample area (ROI): the part of the tray used for measurement. Calibration marker: a printed square used to set scale. Pixels/mm: image pixels per millimetre.</item>
+        <item>Sieve-bin mass fraction: the estimated share of mass in one size range. Cumulative retained percentage: the running total retained on that sieve and larger sieves.</item>
+        <item>Gradation: the spread of sizes. Pan: material below the smallest sieve. FM: fineness modulus. Confidence: quality evidence, not a guarantee of accuracy.</item>
+    </string-array>
+    <string name="tour_tray">Get the tray ready</string>
+    <string name="tour_stones">Place the stones</string>
+    <string name="tour_photo">Take the photo</string>
+    <string name="tour_result">Read the result</string>
+    <string name="tour_save">Save and reopen</string>
+    <string name="tour_compare">Compare results</string>
+    <string name="tour_export">Export a report</string>
+    <string-array name="tour_tray_bullets">
+        <item>This demo shows the controlled tray. The real Capture guide follows your selected method.</item>
+        <item>In the real app, export the tray from Settings.</item>
+        <item>Print at 100%. Use a ruler to check the 100 mm scale and all 30 mm black marker widths.</item>
+        <item>Confirm the check in Settings. Try the two backgrounds below.</item>
+    </string-array>
+    <string-array name="tour_stones_bullets">
+        <item>Use dry coarse stones about 4.75–20 mm.</item>
+        <item>Leave a gap between stones. Use one layer.</item>
+        <item>Keep every stone inside the sample area.</item>
+    </string-array>
+    <string-array name="tour_photo_bullets">
+        <item>Keep all four markers in view.</item>
+        <item>Hold the phone flat above the tray. Tap the stones to focus.</item>
+        <item>Hold still. This demo button only shows an example.</item>
+    </string-array>
+    <string-array name="tour_result_bullets">
+        <item>Check the table, chart, and outlines. Inspect red exclusions.</item>
+        <item>Read the quality evidence. A clear photo does not prove mass accuracy.</item>
+        <item>@string/guide_fm</item>
+    </string-array>
+    <string-array name="tour_save_bullets">
+        <item>In the real app, Save keeps the report and images in History.</item>
+        <item>Reopen a saved report before exporting.</item>
+        <item>Here, Save creates only a temporary example card.</item>
+    </string-array>
+    <string-array name="tour_compare_bullets">
+        <item>Select two saved reports in History.</item>
+        <item>Both must use compatible sieve settings, mass assumptions, and coverage.</item>
+        <item>These two examples are compatible. Their values are made for learning.</item>
+    </string-array>
+    <string-array name="tour_export_bullets">
+        <item>Save a real result before exporting it.</item>
+        <item>Choose CSV, PDF, JSON, or ZIP for your task.</item>
+        <item>These buttons open previews here. No file is created.</item>
+    </string-array>
+    <string name="demo_dark">Dark background</string>
+    <string name="demo_light">Light background</string>
+    <string name="demo_tray_description">Illustration: four corner markers surround the sample area. Background: %1$s. This drawing is not a printable tray.</string>
+    <string name="demo_separated">Separated stones</string>
+    <string name="demo_touching">Touching stones</string>
+    <string name="demo_separated_hint">Good setup: gaps make each stone easier to measure.</string>
+    <string name="demo_touching_hint">Move the stones apart. Touching stones may merge or be excluded.</string>
+    <string name="demo_stones_description">Illustration: stones inside the sample area. %1$s</string>
+    <string name="demo_cover_marker">Cover one marker</string>
+    <string name="demo_markers_visible">All four example markers are visible.</string>
+    <string name="demo_marker_hidden">One example marker is covered. Uncover it before taking a real photo.</string>
+    <string name="demo_marker_rejected">Demo check: marker missing. Uncover the marker and keep all four in view.</string>
+    <string name="demo_capture">Try demo capture</string>
+    <string name="demo_table">Table</string>
+    <string name="demo_chart">Chart</string>
+    <string name="demo_overlay">Particle outlines</string>
+    <string name="demo_distribution">Illustrative coarse distribution only. Percentages refer to the shown coarse fraction. Pan: unknown. FM: unavailable.</string>
+    <string name="demo_sieve">Sieve mm</string>
+    <string name="demo_retained">Retained %</string>
+    <string name="demo_cumulative">Cumulative retained %</string>
+    <string name="demo_passing">Passing %</string>
+    <string name="demo_chart_description">Example percent passing, on a logarithmic size axis from 4.75 to 19 mm. Exact percentages are in the table.</string>
+    <string name="demo_overlay_description">Example outlines: four green accepted stones and one red edge exclusion. No real photograph is used.</string>
+    <string name="demo_chart_caption">Percent passing, 0–100%. Sieve size grows left to right: 4.75, 9.5, 12.5, 19 mm.</string>
+    <string name="demo_save">Save demo result</string>
+    <string name="demo_saved">Saved in this tour only</string>
+    <string name="demo_history">Example History card</string>
+    <string name="demo_reopen">Reopen example report</string>
+    <string name="demo_reopened">Example report reopened</string>
+    <string name="demo_report_a">Example A</string>
+    <string name="demo_report_b">Example B</string>
+    <string name="demo_compare">Compare examples</string>
+    <string name="demo_compare_hint">Select both example cards to compare.</string>
+    <string name="demo_compare_shown">Compatible example comparison</string>
+    <string name="demo_difference" formatted="false">At 12.5 mm: Example A passes 45%; Example B passes 65%. Difference: 20 percentage points.</string>
+    <string name="demo_csv">CSV</string>
+    <string name="demo_pdf">PDF</string>
+    <string name="demo_json">JSON</string>
+    <string name="demo_zip">ZIP</string>
+    <string name="demo_preview">%1$s preview — no file created</string>
+    <string name="demo_csv_hint">Use CSV to work with a table in a spreadsheet.</string>
+    <string name="demo_pdf_hint">Use PDF for a readable report to review or print.</string>
+    <string name="demo_json_hint">Use JSON for full research details and data tools.</string>
+    <string name="demo_zip_hint">Use ZIP to keep the report and photographs together.</string>
+    <string name="demo_csv_preview" translatable="false">demo,sieve_mm,coarse_retained_percent\ntrue,19,20\ntrue,12.5,35\ntrue,9.5,25\ntrue,4.75,20\npan,unknown\nfm,unavailable</string>
+    <string name="demo_pdf_preview">Granulyx FM\nExample A — research estimate\nCoarse distribution table and chart\nPan: unknown • FM: unavailable\nCalibration and quality evidence in real reports</string>
+    <string name="demo_json_preview" translatable="false">{\n  \"demo\": true,\n  \"sample\": \"Example A\",\n  \"pan_fraction\": null,\n  \"fm\": null\n}</string>
+    <string name="demo_zip_preview">Example bundle contents:\nreport.json\nreport.csv\noriginal.jpg\nrectified.jpg\noverlay.jpg\n\nThis list is an illustration.</string>
+</resources>

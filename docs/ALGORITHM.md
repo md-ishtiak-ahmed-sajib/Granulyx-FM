@@ -16,3 +16,14 @@ The geometric baseline is implemented; [Memory](MEMORY.md) distinguishes execute
 12. Save overlays, result metadata and all assumptions. No fixed confidence probability is generated. Quality evidence and uncalibrated geometric-estimate status remain visible.
 
 Each stage checks coroutine cancellation; native images and buffers close on success, failure and cancellation. Debug accepted-mask output is opt-in. Count, area and volume fractions are diagnostic predictors only. `RegressionPredictor` validates future artifacts separately from per-particle geometric mass estimation; no reviewed artifact is currently deployed.
+
+## Derived research comparisons
+
+LaboratoryComparisonCalculator validates complete physical masses, displays full reference rows and computes differences only over separately normalized common coarse bins when matched identity/configuration and no exclusions permit it. RepeatabilityCalculator uses sample SD over distinct source hashes with compatible settings/versions. Neither calculation changes the image mass estimator or FM eligibility. [Roadmap](FEATURE_ROADMAP.md).
+
+
+## Experimental quick-photo strategy
+
+[Quick reference analysis](features/quick-photo.md) detects both markers before cropping, establishes a planar transform from marker 10 and checks marker 11 edge/diagonal dimensions, then reverses the check. No known card spacing is invented. Both cards bracket and remain outside the confirmed region. Scale/perspective is sampled on a 5 × 5 region grid, with no upsampling allowed to pass resolution. The region is transformed and masked before normal quality/segmentation/measurement/mass stages; its polygon boundary participates in clipping exclusions. Initial input gates are provisional and separately versioned. Unknown pan and coarse FM eligibility remain unchanged.
+
+Quick image budgets are 16 million decoded source pixels and 4 million rectified-area pixels. The smaller area limit bounds watershed label/seed arrays on Android 10; oversized specimens reject with recapture guidance. Do not silently crop stones or reduce below 8 usable pixels/mm to pass the memory gate.

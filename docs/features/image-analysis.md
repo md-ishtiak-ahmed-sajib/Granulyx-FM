@@ -18,6 +18,8 @@ Target sequence: normalize orientation → marker/calibration → rectify/crop R
 
 `GranulyxViewModel` exposes observable stage state while calculations remain independently testable. Confidence reports quality evidence and uncalibrated statistical uncertainty; there is no fixed probability score.
 
+The nested Capture analysis route hides primary navigation while busy. Android Back offers Keep running or Stop analysis; cancellation/rejection shows a recapture action. Stage names are real pipeline events, with no invented percentage. Reduced motion removes the decorative indeterminate indicator. The broader processing-Back/lifecycle matrix remains open in [UI verification](../ui-verification.md).
+
 ## Failure states
 
 Distinguish invalid input, unreadable image, failed quality/calibration, unsupported material/model, no valid particles, incomplete distribution, memory exhaustion, cancellation, and persistence errors. Include stage and corrective action; avoid raw exception strings as the sole user explanation.
@@ -35,4 +37,8 @@ Preserve accepted result provenance, rejected contour reasons, quality diagnosti
 
 ## Current and future status
 
-Implemented and executed on the Pixel 8 Pro using synthetic fixture analysis and actionable unreadable-image rejection. State order and late-callback cancellation are tested. Annotated real-particle golden images and physical validation remain open.
+Implemented and executed on the Pixel 8 Pro and API 29 emulator using synthetic fixture analysis and actionable unreadable-image rejection. State order and late-callback cancellation are tested. Annotated real-particle golden images and physical validation remain open.
+
+## Quick-photo integration — T30
+
+Quick region confirmation precedes the existing staged pipeline. The whole oriented source is used for marker detection; only then is the selected polygon rectified and masked. Blank/unmarked/corrupt or insufficient-resolution photos reject explicitly. REGION_PENDING is recoverable without inference; processing time is recorded when analysis begins. See [Quick photo](quick-photo.md).

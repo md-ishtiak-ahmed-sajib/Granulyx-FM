@@ -1,0 +1,4 @@
+<resources>
+    <string name="ui_image_loading">Loading image…</string>
+    <string name="ui_image_unavailable">Image unavailable. Its file may be missing or damaged.</string>
+</resources>

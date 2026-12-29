@@ -34,3 +34,20 @@ The saved report must contain the configuration, calibration/quality diagnostics
 ## Current and future status
 
 Compose workflow tests execute on the Pixel 8 Pro, including accepted and rejected results, save/reopen and comparison. Statistical confidence is not fabricated. Full screen-reader and large-text auditing remains open.
+
+
+### Premium presentation
+
+Summary/Gradation/Particles/Details render the same report. Save/Export remain reachable below scrolling content. Log ticks/units and comparison line patterns complement exact tables. Saved detail is separate from active measurement. See [UI matrix](../ui-verification.md) and [T16](../../TASKS.md#t16).
+
+T29 preserves separate saveable state for each report tab. Compact layouts move the heading into scrollable content while keeping Save/Export reachable. Particle rows are lazy; Loading differs from missing/damaged images. Scientific values/provenance are unchanged.
+
+Display-memory trimming evicts cache ownership without recycling an image still on screen. Pixel/API 29 regression fixtures cover 1,000 particles, selected-particle restoration, bounded decoding, missing images and large-text action reachability. Report data never enters the navigation bundle or the display cache.
+
+## Quick-photo integration — T30
+
+Schema-4 results show the capture protocol/profile, independent dimension discrepancy for quick references, confirmed area, source provenance and research limits. Imported acquisition device/time are unknown; processing provenance remains separate. Quick output has no FM or statistical confidence claim. See [Quick photo](quick-photo.md).
+
+### Presentation refresh — T31
+
+Use the current [lemon/black/mint/lavender design](../DESIGN.md#yellow-refresh--t31) and shared action/status/evidence components. Preserve existing inputs, handlers, scientific status, saved provenance, guide targets and acceptance IDs. [Executed UI evidence](../ui-verification.md#yellow-refresh--t31) records verification separately from laboratory validation.

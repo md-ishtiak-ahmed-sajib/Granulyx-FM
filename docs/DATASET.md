@@ -32,3 +32,12 @@ The deterministic 70/15/15 split is by physical sample. Repeated images cannot c
 Only training data fit feature scaling and coefficients. Validation selects regularization. Test data are evaluated once for candidate reporting. Nonnegative coefficients/intercepts, ordered features, units, sieve apertures, versions, scope, partitions and measured metrics are exported. The candidate stays unreviewed until a researcher assesses sufficient independent evidence.
 
 See [workflow commands](../ml/README.md), [Gradation](features/gradation.md), [Validation](VALIDATION.md), [T11](../TASKS.md#t11) and [Memory](MEMORY.md). No paired laboratory dataset is currently present here. Synthetic fixtures test software contracts only.
+
+## Schema-3 run identities
+
+[Roadmap](FEATURE_ROADMAP.md). For reports with provenance, captures.csv uses sample_id = physical sample UUID, capture_id = source capture UUID and an additional analysis_id = saved report/run ID. Display labels are descriptive only. Existing schema-2 rows continue using their original sample_id/capture_id mapping. Select one run per photograph, preserve original hashes, and keep every repeated photograph of a sample in one partition.
+
+
+## Protocol identity
+
+Schema-4 reports retain sample/capture/run identities and explicitly identify CONTROLLED_TRAY or QUICK_REFERENCE. Dataset metadata capture_protocol defaults to CONTROLLED_TRAY only for legacy datasets. Audit rejects protocol mismatches and preserves one selected run per photograph, original-image hash checks and physical-sample splitting. Train separate compatible artifacts; do not mix protocols silently. Imported acquisition metadata may be unknown. [Quick specification](features/quick-photo.md).
